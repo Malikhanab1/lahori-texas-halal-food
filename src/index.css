@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-crest: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0E0A08;
+  --color-obsidian-soft: #140F0B;
+  --color-walnut: #1B140F;
+  --color-clay: #261C15;
+  --color-parchment: #F7F1E5;
+  --color-parchment-deep: #EDE3D0;
+  --color-gold: #D49B3E;
+  --color-gold-light: #EBC47A;
+  --color-gold-dark: #A67322;
+  --color-crimson: #9E2A2B;
+  --color-crimson-bright: #C13B35;
+  --color-emerald-deep: #153629;
+  --color-emerald-rich: #1E4D3B;
+  --color-ink-light: #F5EFE4;
+  --color-ink-dark: #1B140F;
+  --color-stone-muted: #A99C8B;
+  --color-stone-dark: #5F5346;
+}
+
+@layer base {
+  html {
+    background-color: #0E0A08;
+    color: #F5EFE4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0E0A08;
+  }
+
+  ::selection {
+    background: rgba(212, 155, 62, 0.3);
+    color: #F5EFE4;
+  }
+}
+
+/* Subtle Mughal jali lattice pattern for heritage bands */
+.bg-jali-dark {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 155, 62, 0.08) 0%, transparent 55%),
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D49B3E' stroke-opacity='0.055' stroke-width='0.75'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z'/%3E%3Cpath d='M28 10L46 28L28 46L10 28Z'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-jali-emerald {
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(212, 155, 62, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(158, 42, 43, 0.12) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23EBC47A' stroke-opacity='0.06' stroke-width='0.75'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Cpath d='M0 0h64v64H0z' stroke-opacity='0.025'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-parchment-grain {
+  background-color: #F7F1E5;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(212, 155, 62, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(158, 42, 43, 0.05) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-crest {
+  font-family: var(--font-crest);
+}
+
+/* Printed menu dotted leader */
+.menu-leader {
+  background-image: radial-gradient(circle, rgba(27, 20, 15, 0.25) 1px, transparent 1.1px);
+  background-position: bottom 6px left 0;
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Refined dark map styling */
+.map-warm-dark {
+  filter: grayscale(0.65) contrast(1.06) invert(0.9) hue-rotate(175deg) sepia(0.28) brightness(0.9);
+}
+
+/* Hide scrollbars cleanly for horizontal pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
