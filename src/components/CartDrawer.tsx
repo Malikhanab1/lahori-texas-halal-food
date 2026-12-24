@@ -37,7 +37,7 @@ export function CartDrawer({
       '',
       ...entries.map(
         ({ item, quantity }) =>
-          `• ${quantity}x ${item.name}${item.unit ? ` (${item.unit})` : ''} — $${(
+          `• ${quantity}x ${item.name} — $${(
             item.price * quantity
           ).toFixed(2)}`
       ),
@@ -132,7 +132,7 @@ export function CartDrawer({
                           {item.name}
                         </p>
                         <p className="text-xs text-[#A99C8B] mt-0.5 tabular-nums">
-                          ${item.price.toFixed(2)} each{item.unit ? ` · ${item.unit}` : ''}
+                          ${item.price.toFixed(2)} each
                         </p>
 
                         <div className="mt-3 flex items-center gap-3">

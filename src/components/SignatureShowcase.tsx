@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Flame, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import { BrassDivider } from './BrandCrest';
 import { MENU_ITEMS, SIGNATURE_DISHES, type MenuItem } from '../data/menu';
 
@@ -19,7 +19,7 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-18">
           <div className="max-w-xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D49B3E]">
-              House Signatures
+              Featured Dishes
             </p>
             <h2 className="mt-3 font-display text-4xl md:text-6xl font-medium text-[#FBF6EC] leading-[0.98]">
               Dishes Worth <span className="italic text-[#EBC47A]">Crossing Town</span> For
@@ -31,7 +31,7 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
             href="#menu"
             className="group inline-flex items-center gap-2.5 text-[12px] uppercase tracking-[0.18em] text-[#EBC47A] hover:text-[#F5EFE4] transition-colors self-start md:self-auto"
           >
-            <span>View All 63 Menu Items</span>
+            <span>View Full Menu (63 Items)</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
@@ -62,20 +62,10 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16100C] via-[#16100C]/20 to-transparent" />
 
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 rounded-full bg-[#0E0A08]/80 backdrop-blur-md border border-[#D49B3E]/35 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EBC47A]">
                     {sig.eyebrow}
                   </span>
-                  {sig.item.spiceLevel && sig.item.spiceLevel > 0 ? (
-                    <span
-                      className="inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full bg-[#0E0A08]/75 backdrop-blur-md border border-white/10"
-                      title={`Spice level: ${sig.item.spiceLevel} of 3`}
-                    >
-                      {Array.from({ length: sig.item.spiceLevel }).map((_, i) => (
-                        <Flame key={i} className="w-3 h-3 text-[#C13B35] fill-[#C13B35]" />
-                      ))}
-                    </span>
-                  ) : null}
                 </div>
               </div>
 
@@ -87,21 +77,18 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
                     </h3>
                     <span className="font-sans text-[15px] font-semibold text-[#EBC47A] tabular-nums shrink-0">
                       ${sig.item.price.toFixed(2)}
-                      {sig.item.unit ? (
-                        <span className="text-[11px] font-normal text-[#A99C8B] ml-1">
-                          / {sig.item.unit}
-                        </span>
-                      ) : null}
                     </span>
                   </div>
-                  <p className="mt-2.5 text-[14px] leading-relaxed text-[#B9AC9A] font-light">
-                    {sig.note}
-                  </p>
+                  {sig.item.description ? (
+                    <p className="mt-2.5 text-[14px] leading-relaxed text-[#B9AC9A] font-light">
+                      {sig.item.description}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/8 flex items-center justify-between gap-3">
                   <span className="text-[11px] uppercase tracking-[0.14em] text-[#A99C8B]">
-                    {sig.item.subGroup}
+                    {sig.eyebrow}
                   </span>
                   <button
                     type="button"
@@ -116,7 +103,7 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
             </motion.article>
           ))}
 
-          {/* Full-width horizontal Sweet Finale strip (6th card) */}
+          {/* Full-width horizontal feature strip (6th card) */}
           {(() => {
             const finale = signatures[5];
             return (
@@ -131,7 +118,7 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
                 <div className="relative md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[290px] overflow-hidden">
                   <img
                     src={finale.image}
-                    alt="Special Lahori Chai, Gulab Jamun, Ras Malai, and Mango Lassi"
+                    alt="Special Lahori Chai, Gulab Jaman, Ras Malai, and Lassi – Mango"
                     loading="lazy"
                     className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -143,18 +130,19 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
 
                 <div className="md:col-span-6 p-7 md:p-10 flex flex-col justify-center">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D49B3E]">
-                    Chai, Lassi & Royal Sweets
+                    Drinks and Desserts
                   </span>
                   <div className="mt-2 flex flex-wrap items-baseline justify-between gap-4">
                     <h3 className="font-display text-3xl md:text-4xl font-medium text-[#FBF6EC] leading-tight">
-                      {finale.item.name} & Desserts
+                      {finale.item.name}
                     </h3>
                     <span className="font-sans text-lg font-semibold text-[#EBC47A] tabular-nums">
-                      From $3.99
+                      ${finale.item.price.toFixed(2)}
                     </span>
                   </div>
                   <p className="mt-3 text-[14.5px] leading-relaxed text-[#C2B6A5] font-light max-w-lg">
-                    {finale.note}
+                    Served alongside Falooda, Gulab Jaman – 2 pcs, Kheer, Kulfi, Ras Malai – 2pcs,
+                    and Mango, Salty, or Sweet Lassi.
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -164,13 +152,13 @@ export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
                       className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D49B3E] hover:bg-[#EBC47A] text-[#0E0A08] text-[11px] font-semibold uppercase tracking-[0.14em] transition-all cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      Add Lahori Chai (${finale.item.price.toFixed(2)})
+                      Add to Bag (${finale.item.price.toFixed(2)})
                     </button>
                     <a
                       href="#menu"
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#D49B3E]/35 hover:border-[#EBC47A] text-[#EBC47A] text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors"
                     >
-                      Explore All Drinks & Sweets →
+                      View Drinks and Desserts →
                     </a>
                   </div>
                 </div>

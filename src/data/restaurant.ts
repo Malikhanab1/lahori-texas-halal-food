@@ -131,80 +131,79 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     short: 'Mon',
     dish: 'Chicken Qorma',
     description:
-      'Marinated chicken simmered in a velvety curry of caramelized onions, toasted nuts, and cultured yogurt. Mildly spiced so the whole office can enjoy.',
-    closedNote: 'Available for pre-arranged corporate & bulk lunch orders (dine-in closed Mondays).',
+      'Marinated chicken is simmered in a creamy and delicious curry made with onions, nuts and yogurt',
   },
   {
     day: 'Tuesday',
     short: 'Tue',
     dish: 'Chicken Biryani',
     description:
-      'Fragrant long-grain basmati rice layered with marinated chicken thighs, hung curd, golden fried onions, tomatoes, saffron milk, and whole warm spices.',
+      'prepared using basmati rice, chicken thighs, hung curd onion, tomato, milk',
   },
   {
     day: 'Wednesday',
     short: 'Wed',
-    dish: 'Beef Qorma',
+    dish: 'Qorma',
     description:
-      'Slow-braised beef steeped in yogurt, toasted coriander, cumin, turmeric, garam masala, ginger-garlic, golden onions, and creamy ground almonds & cashews.',
+      'beef, yogurt, a blend of ground spices like coriander, cumin, turmeric, red chili powder, garam masala, ginger, garlic, onions, cashews or almonds',
   },
   {
     day: 'Thursday',
     short: 'Thu',
     dish: 'Palak Chicken',
     description:
-      'Classic Pakistani comfort dish — tender chicken simmered with vine tomatoes, aromatic ginger, warm herbs, and generously blended fresh spinach.',
+      'Pakistani curried dish where chicken is cooked with onions tomatoes, spices, herbs and plenty of spinach.',
   },
   {
     day: 'Friday',
     short: 'Fri',
     dish: 'Lahori Chanay',
     description:
-      'Rich, nutty Lahori chickpea curry slow-cooked with black pepper, whole spices, and velvety gravy — beloved for Friday brunch and lunch.',
+      'Flavourful chickpea curry popular for breakfast/brunch. Lahori Chanay deliciously spiced.',
   },
   {
     day: 'Saturday',
     short: 'Sat',
     dish: 'Lahori Nihari',
     description:
-      'Traditional Nalli Nihari slow-simmered with beef marrow bones for a deeply savory, silky, buttery broth finished with fresh ginger and lime.',
+      'Nalli Nihari is made with beef bones (typically humerus or femur), which contain yellow bone marrow. This gives Nihari a rich, buttery flavor.',
   },
   {
     day: 'Sunday',
     short: 'Sun',
     dish: 'Lahori Paye',
     description:
-      'Heirloom Sunday morning specialty — slow-simmered into a silky, deeply comforting broth perfumed with classic South Asian aromatics.',
+      'The mild, soupy consistency is flavored with basic South Asian spices and aromatics.',
   },
 ];
 
 export const WEEKEND_BUFFET = {
-  title: 'Weekend Desi Ghee Buffet',
-  subtitle: 'Pakistani food cooked in pure desi ghee',
+  title: 'Weekend Buffet',
+  subtitle: 'Pakistani food cooked in desi ghee',
   price: 16.99,
-  schedule: 'Saturday & Sunday · 11:00 AM – 3:00 PM',
+  schedule: 'From 11 AM to 3 PM · Every Saturday & Sunday',
   items: [
-    'Lahori Paye',
-    'Lahori Chanay',
+    'Lahori Payye',
+    'Lahori Channa',
     'Beef Nihari',
     'Halwa Puri',
     'Chicken Haleem',
-    'Fresh Tandoori Naan',
+    'Naan',
   ],
 };
 
 export const IFTAAR_BOX = {
-  title: 'One-Box Iftaar Deal',
+  title: 'One Box Iftaar Deal',
   singlePrice: 12.99,
   bulkPrice: 9.99,
-  subtitle: 'Crafted for Ramadan gatherings, mosques & community events',
+  subtitle: 'Lahori Texas Halal Food',
   items: [
-    'Crispy Samosa',
-    'Golden Pakora',
-    'Choice of Main Dish',
-    'Channa or Mutter Pulao',
-    'Premium Khajoor (Dates)',
-    'Fresh Tandoori Naan',
+    'Samosa',
+    'Pakora',
+    'One dish',
+    'Channa palaoo or mutter palaoo',
+    'Khajoor',
+    'Piece of Naan',
   ],
 };
 

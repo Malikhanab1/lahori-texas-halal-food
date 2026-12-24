@@ -72,7 +72,7 @@ export function BuffetSection() {
                     All-You-Can-Enjoy
                   </span>
                   <h3 className="mt-2 font-display text-3xl md:text-4xl font-medium text-[#FBF6EC] leading-tight">
-                    Weekend Nashta Buffet
+                    Weekend Buffet
                   </h3>
                 </div>
                 <div className="text-right shrink-0 pl-3 border-l border-[#D49B3E]/25">
@@ -131,13 +131,14 @@ export function BuffetSection() {
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D49B3E]">
                     <Calendar className="w-3.5 h-3.5" />
-                    Employees Weekly Lunch Menu
+                    Employees Food Menu
                   </p>
                   <h3 className="mt-2 font-display text-3xl text-[#FBF6EC] font-medium">
-                    Daily Rotating Special
+                    Weekly Food Menu
                   </h3>
                   <p className="text-xs text-[#C0CFC7] mt-1">
-                    Mildly spiced for everyone · Served with <strong className="text-[#F5EFE4]">2 Naans, Chutney & Sauces</strong>
+                    Our Food is not so spicy so everyone can have it · Every Meal is served with{' '}
+                    <strong className="text-[#F5EFE4]">two Naans Chutney and Sauces</strong>
                   </p>
                 </div>
                 <div className="px-4 py-2 rounded-2xl bg-[#D49B3E]/12 border border-[#D49B3E]/35 text-right">
