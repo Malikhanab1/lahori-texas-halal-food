@@ -1,130 +1,204 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Pause, Play } from 'lucide-react';
-import { StarEmblem } from './BrandCrest';
-import { RESTAURANT, getColumbusOpenStatus } from '../data/restaurant';
+import { ArrowRight, Star } from 'lucide-react';
+import { SpiceRule } from './BrandCrest';
+import { RESTAURANT, VERIFIED_REVIEW, getColumbusOpenStatus } from '../data/restaurant';
 
 export function Hero() {
-  const [motionPaused, setMotionPaused] = useState(false);
   const status = getColumbusOpenStatus();
 
   return (
-    <section
-      id="top"
-      className={`relative mt-[74px] lg:mt-[128px] min-h-[calc(100svh-128px)] max-h-[820px] flex flex-col justify-center items-center overflow-hidden bg-black border-b border-[#C28A36] inner-frame ${
-        motionPaused ? 'motion-paused' : ''
-      }`}
-    >
-      {/* Full-bleed overhead charcoal feast with Ken Burns ambiance */}
-      <div className="absolute inset-0 overflow-hidden">
-        <img
-          src="/images/hero-banquet.jpg"
-          alt="Lahori Texas Halal Food spread with Mutton Karahi, Beef Nihari, Seekh Kababs, Biryani, and Garlic Naan"
-          className="hero-bg-motion w-full h-full object-cover object-center opacity-80"
-        />
-        {/* Deep moody scrims */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/72 via-black/48 to-black/78" />
-        <div className="absolute inset-0 hero-ember-glow pointer-events-none" />
-        {/* Rising subtle grill smoke wisps */}
-        <div
-          className="smoke-wisp pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-10 w-[340px] h-[220px] rounded-full blur-3xl bg-[#EFE8DB]/15"
-          style={{ animationDelay: '0s' }}
-        />
-        <div
-          className="smoke-wisp pointer-events-none absolute left-[46%] bottom-14 w-[240px] h-[180px] rounded-full blur-3xl bg-[#D9A857]/12"
-          style={{ animationDelay: '3.2s' }}
-        />
-      </div>
+    <section id="top" className="relative bg-sandstone-soft overflow-hidden border-b border-[#0F3B2A]/10">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-10 pb-16 md:pt-14 md:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Bright, Warm, Bold Lahori Editorial Story */}
+          <div className="lg:col-span-6 relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="flex flex-wrap items-center gap-3 mb-6"
+            >
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F3B2A] text-[#FAF4E8] text-[11.5px] font-semibold tracking-wide">
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    status.isOpen ? 'bg-[#6EE7B7]' : 'bg-[#F4B94A]'
+                  }`}
+                />
+                {status.statusText} · {status.detailText}
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B8292F]">
+                Columbus, Ohio
+              </span>
+            </motion.div>
 
-      {/* Centered Monumental Wordmark */}
-      <div className="relative z-10 text-center px-6 py-20 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8"
-        >
-          <span className="font-display wordmark-outline text-[clamp(2.8rem,7vw,6.2rem)] leading-none uppercase">
-            Lahori
-          </span>
-          <StarEmblem
-            variant="white"
-            className="w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 shadow-[0_0_48px_rgba(217,168,87,0.4)]"
-          />
-          <span className="font-display wordmark-outline text-[clamp(2.8rem,7vw,6.2rem)] leading-none uppercase">
-            Texas
-          </span>
-        </motion.div>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.06 }}
+              className="font-display font-bold text-[#0F3B2A] text-[clamp(2.8rem,5.4vw,4.9rem)] leading-[1.02] tracking-[-0.02em]"
+            >
+              True <span className="italic text-[#B8292F] font-semibold">Lahori</span> Flavor,
+              <span className="block mt-1">Served Like Home.</span>
+            </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.14 }}
-          className="mt-6 font-ui text-[11px] sm:text-[12.5px] uppercase tracking-[0.28em] text-[#EFE8DB]"
-        >
-          • Halal Restaurant & Catering · Columbus, OH •
-        </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.14 }}
+              className="mt-5 flex flex-wrap items-center gap-4"
+            >
+              <SpiceRule />
+              <span className="font-urdu text-[20px] text-[#0F3B2A]/85 leading-relaxed">
+                لاہوری ٹیکساس حلال فوڈ
+              </span>
+            </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.24 }}
-          className="mt-4 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
-        >
-          <span className="font-urdu text-[22px] sm:text-[26px] text-[#EFE8DB] leading-relaxed">
-            لاہوری ٹیکساس حلال فوڈ
-          </span>
-          <span className="w-1.5 h-1.5 rotate-45 bg-[#C28A36]" aria-hidden="true" />
-          <a
-            href={`tel:${RESTAURANT.phoneTel}`}
-            className="font-display text-lg sm:text-xl tracking-[0.08em] text-[#D9A857] hover:text-[#ECC474] transition-colors"
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.2 }}
+              className="mt-5 text-[16px] md:text-[17.5px] leading-relaxed text-[#4B4339] max-w-xl"
+            >
+              Warmth in every bite, love in every dish — enjoy authentic Breakfast, Lunch, Dinner,
+              our <strong className="text-[#0F3B2A]">Weekend Desi Ghee Buffet</strong>, and full
+              event catering right on Sullivant Ave.
+            </motion.p>
+
+            {/* Primary Bold CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.28 }}
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+            >
+              <a
+                href="#menu"
+                className="group inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#B8292F] hover:bg-[#8E1E23] text-[#FAF4E8] text-sm font-semibold transition-all shadow-[0_10px_28px_rgba(184,41,47,0.28)]"
+              >
+                <span>Explore Full Menu</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </a>
+              <a
+                href="#buffet"
+                className="inline-flex items-center gap-2 px-7 py-4 rounded-full border-2 border-[#0F3B2A] text-[#0F3B2A] hover:bg-[#0F3B2A] hover:text-[#FAF4E8] text-sm font-semibold transition-all"
+              >
+                Weekend Buffet · $16.99
+              </a>
+            </motion.div>
+
+            {/* Quick Facts Row */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mt-10 pt-7 border-t border-[#0F3B2A]/12 grid grid-cols-3 gap-4 max-w-lg"
+            >
+              <div>
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#0F3B2A] leading-none">
+                  63
+                </p>
+                <p className="mt-1 text-xs font-medium text-[#5C5347]">Original Dishes</p>
+              </div>
+              <div className="border-l border-[#0F3B2A]/12 pl-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#B8292F] leading-none">
+                  100%
+                </p>
+                <p className="mt-1 text-xs font-medium text-[#5C5347]">Halal Certified</p>
+              </div>
+              <div className="border-l border-[#0F3B2A]/12 pl-4">
+                <p className="font-display text-2xl sm:text-3xl font-bold text-[#0F3B2A] leading-none">
+                  Tue–Sun
+                </p>
+                <p className="mt-1 text-xs font-medium text-[#5C5347]">From 11:00 AM</p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Column: Badshahi Arch-Framed Banquet Photography */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.12 }}
+            className="lg:col-span-6 relative flex justify-center"
           >
-            {RESTAURANT.phoneDisplay}
-          </a>
-        </motion.div>
+            {/* Decorative Offset Marigold Arch Rim */}
+            <div
+              className="hidden sm:block absolute -top-3 right-2 lg:right-3 w-[88%] max-w-[500px] h-full mughal-arch border-2 border-[#E8A028] pointer-events-none"
+              aria-hidden="true"
+            />
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.34 }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-4"
-        >
-          <a href="#menu" className="btn-cream">
-            Explore Menu
-          </a>
-          <a href="#buffet" className="btn-gold-outline">
-            Weekend Buffet · $16.99
-          </a>
-        </motion.div>
+            <div className="relative w-full max-w-[520px] aspect-[4/4.6] mughal-arch overflow-hidden shadow-[0_24px_60px_rgba(15,59,42,0.22)] border-4 border-[#FFFDF9] bg-[#0F3B2A]">
+              <img
+                src="/images/hero-banquet.jpg"
+                alt="Lahori Texas Halal Food spread with Mutton Karahi, Beef Nihari, Seekh Kababs, Biryani, and Garlic Naan"
+                className="w-full h-full object-cover object-right"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F3B2A]/70 to-transparent" />
+            </div>
+
+            {/* Floating Marigold Buffet Stamp */}
+            <a
+              href="#buffet"
+              className="absolute top-6 right-0 sm:right-2 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#E8A028] hover:bg-[#F4B94A] text-[#0F3B2A] shadow-[0_14px_30px_rgba(15,59,42,0.22)] border-4 border-[#FAF4E8] flex flex-col items-center justify-center text-center leading-tight transition-transform hover:scale-105"
+            >
+              <span className="text-[9.5px] font-bold uppercase tracking-[0.12em]">Sat & Sun</span>
+              <span className="font-display text-2xl font-extrabold leading-none my-0.5">
+                $16.99
+              </span>
+              <span className="text-[9.5px] font-bold uppercase tracking-[0.1em]">Desi Buffet</span>
+            </a>
+
+            {/* Floating Verified Review Micro-Card */}
+            <a
+              href={RESTAURANT.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden sm:flex absolute bottom-6 -left-2 lg:-left-6 items-center gap-3 px-4 py-3 rounded-2xl bg-[#FFFDF9] border border-[#0F3B2A]/12 shadow-[0_14px_34px_rgba(15,59,42,0.16)] max-w-[260px]"
+            >
+              <div className="w-10 h-10 rounded-full bg-[#0F3B2A] text-[#F4B94A] flex items-center justify-center shrink-0 font-display font-bold text-sm">
+                5.0
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="w-3 h-3 text-[#E8A028] fill-[#E8A028]" />
+                  ))}
+                </div>
+                <p className="text-xs font-semibold text-[#1D1B18] truncate mt-0.5">
+                  {VERIFIED_REVIEW.author}
+                </p>
+                <p className="text-[10.5px] text-[#5C5347]">Verified {VERIFIED_REVIEW.source}</p>
+              </div>
+            </a>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Bottom-Left Location Plaque (exact Dera Khyber motif) */}
-      <div className="hidden sm:flex items-center gap-3 absolute bottom-6 left-[54px] z-20 px-4 py-2.5 bg-black/82 backdrop-blur-sm border border-[#C28A36]">
-        <StarEmblem className="w-5 h-5 shrink-0" />
-        <span className="font-display text-[11px] uppercase tracking-[0.16em] text-[#EFE8DB]">
-          Lahori Texas · Columbus, OH
-        </span>
-        <span className="w-px h-3.5 bg-[#C28A36]/50" />
-        <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-[#D9A857]">
-          <span
-            className={`w-1.5 h-1.5 rounded-full ${
-              status.isOpen ? 'bg-emerald-400' : 'bg-amber-400'
-            }`}
-          />
-          {status.statusText}
-        </span>
+      {/* Marigold Heritage Ticker Ribbon */}
+      <div className="bg-[#E8A028] text-[#0F3B2A] py-3 border-y border-[#0F3B2A]/15 overflow-hidden select-none">
+        <div className="flex w-max animate-marquee items-center gap-8 font-display font-semibold text-[15px] tracking-wide whitespace-nowrap">
+          {[...Array(2)].map((_, loopIdx) => (
+            <div key={loopIdx} className="flex items-center gap-8">
+              {[
+                'Beef Nihari',
+                'Goat (Mutton) Karahi',
+                'Weekend Desi Ghee Buffet',
+                'Halwa Puri',
+                'Malai Boti [6Pcs]',
+                'Chicken Biryani',
+                'Gol Guppy Plate',
+                'Special Lahori Chai',
+                'Wedding & Nikah Catering',
+              ].map((phrase) => (
+                <span key={`${loopIdx}-${phrase}`} className="inline-flex items-center gap-8">
+                  <span>{phrase}</span>
+                  <span className="text-[#B8292F]">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-
-      {/* Bottom-Right Circular Gold Ambiance Toggle */}
-      <button
-        type="button"
-        onClick={() => setMotionPaused((prev) => !prev)}
-        aria-label={motionPaused ? 'Play grill ambiance animation' : 'Pause grill ambiance animation'}
-        title={motionPaused ? 'Play ambiance' : 'Pause ambiance'}
-        className="absolute bottom-6 right-6 lg:right-[54px] z-20 w-10 h-10 rounded-full bg-[#D9A857] hover:bg-[#ECC474] text-[#050203] inline-flex items-center justify-center shadow-[0_0_24px_rgba(217,168,87,0.4)] transition-colors cursor-pointer"
-      >
-        {motionPaused ? <Play className="w-4 h-4 ml-0.5" /> : <Pause className="w-4 h-4" />}
-      </button>
     </section>
   );
 }

@@ -1,317 +1,121 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Marcellus", "Optima", "Candara", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Tenor Sans", "Optima", "Candara", sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
 
-  --color-obsidian: #050203;
-  --color-ink-black: #000000;
-  --color-charcoal: #0f0708;
-  --color-burgundy: #4a0e16;
-  --color-burgundy-rich: #6e1420;
-  --color-ochre: #7d1924;
-  --color-ochre-hover: #962230;
-  --color-gold: #c28a36;
-  --color-gold-light: #d9a857;
-  --color-gold-bright: #ecc474;
-  --color-cream: #efe8db;
-  --color-parchment: #f1eadf;
-  --color-emerald-heritage: #1e4d2e;
-  --color-ink-dark: #141210;
-}
-
-:root {
-  --bg-obsidian: #050203;
-  --bg-charcoal: #0f0708;
-  --bg-burgundy: #4a0e16;
-  --bg-burgundy-rich: #6e1420;
-  --bg-cream: #efe8db;
-  --bg-parchment: #f1eadf;
-  --gold: #c28a36;
-  --gold-light: #d9a857;
-  --gold-bright: #ecc474;
-  --gold-dim: rgba(194, 138, 54, 0.38);
-  --ochre: #7d1924;
-  --ochre-hover: #962230;
-  --emerald: #1e4d2e;
-  --text-cream: #efe8db;
-  --text-cream-muted: rgba(239, 232, 219, 0.76);
-  --text-dark: #141210;
-  --frame-inset: 34px;
-  --nav-height: 128px;
+  /* Authentic Lahori Texas Brand Palette (derived from real emblem & Badshahi heritage) */
+  --color-sandstone: #faf4e8;
+  --color-sandstone-deep: #f2e8d5;
+  --color-ivory-card: #fffdf9;
+  --color-forest: #0f3b2a;
+  --color-forest-mid: #16523a;
+  --color-forest-soft: #1f694b;
+  --color-terracotta: #b8292f;
+  --color-terracotta-dark: #8e1e23;
+  --color-marigold: #e8a028;
+  --color-marigold-bright: #f4b94a;
+  --color-espresso: #1d1b18;
+  --color-earth-muted: #5c5347;
 }
 
 @layer base {
   html {
-    background-color: #050203;
-    color: #efe8db;
-    font-family: var(--font-display);
+    background-color: #faf4e8;
+    color: #1d1b18;
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
-    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #050203;
-    color: #efe8db;
+    background-color: #faf4e8;
+    color: #1d1b18;
     overflow-x: hidden;
-  }
-
-  ::selection {
-    background: rgba(194, 138, 54, 0.35);
-    color: #efe8db;
   }
 }
 
 .font-display {
   font-family: var(--font-display);
 }
-.font-serif {
-  font-family: var(--font-serif);
-}
-.font-ui {
+.font-sans {
   font-family: var(--font-sans);
 }
 .font-urdu {
   font-family: var(--font-urdu);
 }
 
-/* Architectural Persistent Side Gold Rails */
-.frame-rail {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--gold);
-  z-index: 45;
-  pointer-events: none;
-  opacity: 0.72;
-}
-.frame-rail-left {
-  left: var(--frame-inset);
-}
-.frame-rail-right {
-  right: var(--frame-inset);
+/* Signature Mughal Badshahi Arch Mask */
+.mughal-arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
-@media (max-width: 991px) {
-  :root {
-    --frame-inset: 0px;
-    --nav-height: 74px;
-  }
-  .frame-rail {
-    display: none;
-  }
+.mughal-arch-sm {
+  border-top-left-radius: 140px;
+  border-top-right-radius: 140px;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
 }
 
-/* Sharp Architectural Framed Content Gutter */
-.inner-frame {
-  padding-left: var(--frame-inset);
-  padding-right: var(--frame-inset);
+/* Warm daylight sandstone texture */
+.bg-sandstone-soft {
+  background-color: #faf4e8;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(232, 160, 40, 0.11) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(184, 41, 47, 0.06) 0%, transparent 42%);
 }
 
-/* Notched Gold Plaque (e.g., BOOK A TABLE / ORDER ONLINE / FOOTER ADDRESS) */
-.notched-plaque {
-  position: relative;
-  background: #000000;
-  border: 1px solid var(--gold);
-  padding: 0.7rem 1.75rem;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-}
-.notched-plaque::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border: 1px solid rgba(194, 138, 54, 0.55);
-  pointer-events: none;
-}
-.plaque-dot {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: var(--gold-bright);
-  pointer-events: none;
-}
-.plaque-dot-tl { top: 2px; left: 2px; }
-.plaque-dot-tr { top: 2px; right: 2px; }
-.plaque-dot-bl { bottom: 2px; left: 2px; }
-.plaque-dot-br { bottom: 2px; right: 2px; }
-
-/* Inverted-Corner Newsletter / Community Architectural Box */
-.notched-box {
-  position: relative;
-  border: 1px solid var(--gold);
-  background: #000000;
-}
-.notched-box-corner {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #000000;
-  border: 1px solid var(--gold);
-  pointer-events: none;
-}
-.notched-box-tl { top: -1px; left: -1px; border-top-color: #000; border-left-color: #000; }
-.notched-box-tr { top: -1px; right: -1px; border-top-color: #000; border-right-color: #000; }
-.notched-box-bl { bottom: -1px; left: -1px; border-bottom-color: #000; border-left-color: #000; }
-.notched-box-br { bottom: -1px; right: -1px; border-bottom-color: #000; border-right-color: #000; }
-
-/* Signature Buttons (strictly sharp 0px corners!) */
-.btn-cream {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--bg-cream);
-  color: var(--text-dark);
-  border: 1px solid var(--bg-cream);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  padding: 0.78rem 1.8rem;
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-.btn-cream:hover {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #050203;
+/* Subtle Lahori botanical geometric tile for forest green bands */
+.bg-lahori-forest {
+  background-color: #0f3b2a;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(232, 160, 40, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 10% 90%, rgba(184, 41, 47, 0.14) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E8A028' stroke-opacity='0.065' stroke-width='0.8'%3E%3Cpath d='M24 2C16 10 12 18 12 24C12 30 16 38 24 46C32 38 36 30 36 24C36 18 32 10 24 2Z'/%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.btn-ochre {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--ochre);
-  color: var(--text-cream);
-  border: 1px solid var(--gold-dim);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  padding: 0.78rem 1.8rem;
-  transition: all 0.25s ease;
-  cursor: pointer;
-}
-.btn-ochre:hover {
-  background: var(--ochre-hover);
-  border-color: var(--gold);
+/* Warm spiced terracotta catering band */
+.bg-lahori-terracotta {
+  background-color: #7c1e22;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(232, 160, 40, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(15, 59, 42, 0.25) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='22' cy='22' r='1.2' fill='%23F4B94A' fill-opacity='0.14'/%3E%3C/svg%3E");
 }
 
-.btn-gold-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #000000;
-  color: var(--text-cream);
-  border: 1px solid var(--gold);
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  padding: 0.78rem 1.8rem;
-  transition: all 0.25s ease;
-  cursor: pointer;
+/* Marquee ticker animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
-.btn-gold-outline:hover {
-  background: rgba(194, 138, 54, 0.16);
-  color: var(--gold-bright);
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
-/* Signature Double-Bordered Cream Menu Parchment Sheet */
-.menu-parchment {
-  position: relative;
-  background: #efe8db;
-  color: #141210;
-  border: 2px solid #1e4d2e;
-  padding: 6px;
-}
-.menu-parchment-inner {
-  position: relative;
-  border: 1px solid rgba(30, 77, 46, 0.58);
-  padding: 2.5rem 2rem;
-}
-@media (min-width: 768px) {
-  .menu-parchment-inner {
-    padding: 3.5rem 3.75rem;
-  }
-}
-
-/* Recessed Double-Bordered Featured Menu Callout Box */
-.menu-callout-box {
-  position: relative;
-  background: rgba(182, 127, 48, 0.065);
-  border: 1px solid rgba(194, 138, 54, 0.7);
-  padding: 5px;
-}
-.menu-callout-box-inner {
-  border: 1px solid rgba(194, 138, 54, 0.42);
-  padding: 1.5rem 1.75rem;
-}
-
-/* Dotted Gold Menu Divider */
-.dotted-gold-rule {
-  height: 1px;
-  background-image: linear-gradient(to right, rgba(194, 138, 54, 0.7) 40%, transparent 40%);
-  background-size: 7px 1px;
-  background-repeat: repeat-x;
-}
-
-/* Monumental Gold-Outlined Hollow Wordmark */
-.wordmark-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.35px #d9a857;
-  letter-spacing: 0.12em;
-}
-@media (max-width: 640px) {
-  .wordmark-outline {
-    -webkit-text-stroke: 1px #d9a857;
-  }
-}
-
-/* Subtle Hero Ken Burns & Ember Ambiance */
-@keyframes kenBurnsSlow {
-  0% { transform: scale(1.02); }
-  50% { transform: scale(1.08); }
-  100% { transform: scale(1.02); }
-}
-@keyframes emberPulse {
-  0%, 100% { opacity: 0.42; transform: scale(0.96); }
-  50% { opacity: 0.75; transform: scale(1.06); }
-}
-@keyframes smokeFloat {
-  0% { opacity: 0; transform: translateY(18px) scale(0.95); }
-  35% { opacity: 0.28; }
-  100% { opacity: 0; transform: translateY(-90px) scale(1.3); }
-}
-
-.hero-bg-motion {
-  animation: kenBurnsSlow 24s ease-in-out infinite;
-}
-.hero-ember-glow {
-  background: radial-gradient(circle, rgba(217, 119, 44, 0.28) 0%, rgba(110, 20, 32, 0.18) 38%, transparent 68%);
-  animation: emberPulse 5.2s ease-in-out infinite;
-}
-.smoke-wisp {
-  animation: smokeFloat 7s ease-in-out infinite;
-}
-.motion-paused .hero-bg-motion,
-.motion-paused .hero-ember-glow,
-.motion-paused .smoke-wisp {
-  animation-play-state: paused !important;
-}
-
-/* Radial Crimson Social Glow Band */
-.bg-crimson-glow {
-  background: radial-gradient(circle at 50% 0%, rgba(110, 20, 32, 0.34) 0%, #050203 65%);
-}
-
-/* Utility scrollbar hiding */
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Print menu cleanly */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }

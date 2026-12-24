@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
+import { SpiceRule } from './BrandCrest';
 import { MENU_ITEMS, SIGNATURE_DISHES, type MenuItem } from '../data/menu';
 
 interface SignatureShowcaseProps {
@@ -7,149 +7,85 @@ interface SignatureShowcaseProps {
 }
 
 export function SignatureShowcase({ onAddToCart }: SignatureShowcaseProps) {
-  const slides = SIGNATURE_DISHES.map((sig) => ({
+  const dishes = SIGNATURE_DISHES.map((sig) => ({
     ...sig,
     item: MENU_ITEMS.find((m) => m.id === sig.menuId)!,
   }));
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const total = slides.length;
-
-  const prevIdx = (activeIndex - 1 + total) % total;
-  const nextIdx = (activeIndex + 1) % total;
-
-  const ordered = [
-    { ...slides[prevIdx], role: 'side' as const, idx: prevIdx },
-    { ...slides[activeIndex], role: 'center' as const, idx: activeIndex },
-    { ...slides[nextIdx], role: 'side' as const, idx: nextIdx },
-  ];
-
   return (
-    <section
-      id="featured"
-      className="bg-black border-b border-[#C28A36] py-20 md:py-28 px-5 inner-frame overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="font-ui text-[11px] uppercase tracking-[0.26em] text-[#D9A857]">
-            Featured Dishes
-          </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl text-[#EFE8DB] leading-tight">
-            From slow-cooked Lahori khabay to sizzling charcoal BBQ and chai.
-          </h2>
-        </div>
-
-        {/* Exact Dera Khyber 3-Card Stage flanked by < and > gold chevrons */}
-        <div className="relative flex items-center justify-center gap-4 md:gap-6">
-          <button
-            type="button"
-            onClick={() => setActiveIndex(prevIdx)}
-            aria-label="Previous dish"
-            className="shrink-0 w-10 h-10 md:w-12 md:h-12 border border-[#C28A36] bg-black hover:bg-[#C28A36]/15 text-[#D9A857] inline-flex items-center justify-center transition-colors cursor-pointer z-10"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-12 items-center gap-5 md:gap-6 max-w-5xl">
-            {ordered.map((slide) => {
-              const isCenter = slide.role === 'center';
-              return (
-                <article
-                  key={`${slide.role}-${slide.item.id}`}
-                  onClick={() => !isCenter && setActiveIndex(slide.idx)}
-                  className={`transition-all duration-500 border ${
-                    isCenter
-                      ? 'md:col-span-6 border-[#C28A36] bg-[#EFE8DB] text-[#141210] shadow-[0_24px_60px_rgba(0,0,0,0.6)] z-10'
-                      : 'hidden md:block md:col-span-3 border-[#C28A36]/35 bg-[#0F0708] text-[#EFE8DB] opacity-55 hover:opacity-85 cursor-pointer'
-                  }`}
-                >
-                  <div className={`overflow-hidden ${isCenter ? 'aspect-[4/3]' : 'aspect-[4/3]'}`}>
-                    <img
-                      src={slide.image}
-                      alt={slide.item.name}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                  </div>
-
-                  <div className={`${isCenter ? 'p-7 text-center' : 'p-4 text-center'}`}>
-                    <p
-                      className={`font-ui text-[10px] uppercase tracking-[0.22em] ${
-                        isCenter ? 'text-[#6E1420]' : 'text-[#D9A857]'
-                      }`}
-                    >
-                      {slide.eyebrow}
-                    </p>
-                    <h3
-                      className={`mt-2 font-display leading-tight ${
-                        isCenter ? 'text-2xl md:text-3xl text-[#141210]' : 'text-lg text-[#EFE8DB]'
-                      }`}
-                    >
-                      {slide.item.name}
-                    </h3>
-                    <p
-                      className={`mt-1.5 font-display tabular-nums ${
-                        isCenter ? 'text-lg text-[#9E6E1E]' : 'text-sm text-[#D9A857]'
-                      }`}
-                    >
-                      ${slide.item.price.toFixed(2)}
-                    </p>
-
-                    {isCenter ? (
-                      <>
-                        {slide.item.description ? (
-                          <p className="mt-2 font-serif text-[16px] text-[#3B332C]">
-                            {slide.item.description}
-                          </p>
-                        ) : null}
-                        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onAddToCart(slide.item);
-                            }}
-                            className="btn-ochre"
-                          >
-                            <Plus className="w-4 h-4" />
-                            Add to Bag
-                          </button>
-                          <a
-                            href="#menu"
-                            className="font-display text-xs uppercase tracking-[0.14em] text-[#6E1420] border-b border-[#6E1420] pb-0.5 hover:text-[#141210]"
-                          >
-                            Full Menu
-                          </a>
-                        </div>
-                      </>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
+    <section id="featured" className="py-20 md:py-28 bg-[#FAF4E8] border-b border-[#0F3B2A]/10">
+      <div className="max-w-7xl mx-auto px-5 md:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B8292F]">
+              From Our Kitchen
+            </p>
+            <h2 className="mt-2 font-display text-4xl md:text-5xl font-bold text-[#0F3B2A] leading-tight">
+              Crowd-Favorite <span className="italic font-semibold text-[#B8292F]">Dishes</span>
+            </h2>
+            <SpiceRule className="mt-4" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setActiveIndex(nextIdx)}
-            aria-label="Next dish"
-            className="shrink-0 w-10 h-10 md:w-12 md:h-12 border border-[#C28A36] bg-black hover:bg-[#C28A36]/15 text-[#D9A857] inline-flex items-center justify-center transition-colors cursor-pointer z-10"
+          <a
+            href="#menu"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F3B2A] hover:text-[#B8292F] transition-colors"
           >
-            <ChevronRight className="w-5 h-5" />
-          </button>
+            See All 63 Menu Items
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
 
-        {/* Dot Indicators */}
-        <div className="mt-8 flex items-center justify-center gap-2.5">
-          {slides.map((s, idx) => (
-            <button
-              key={s.item.id}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`Show ${s.item.name}`}
-              className={`h-1.5 transition-all cursor-pointer ${
-                idx === activeIndex ? 'w-8 bg-[#D9A857]' : 'w-2 bg-[#C28A36]/40 hover:bg-[#C28A36]'
-              }`}
-            />
+        {/* Distinct Mughal Arch-Crowned 3x2 Dish Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          {dishes.map((entry) => (
+            <article
+              key={entry.item.id}
+              className="group bg-[#FFFDF9] rounded-2xl border border-[#0F3B2A]/10 overflow-hidden shadow-[0_8px_28px_rgba(15,59,42,0.06)] hover:shadow-[0_16px_38px_rgba(15,59,42,0.12)] transition-all flex flex-col"
+            >
+              <div className="p-3.5 pb-0">
+                <div className="relative aspect-[4/3.1] mughal-arch-sm overflow-hidden bg-[#0F3B2A]">
+                  <img
+                    src={entry.image}
+                    alt={entry.item.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#0F3B2A]/90 text-[#F4B94A] text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+                    {entry.eyebrow}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-2xl font-bold text-[#0F3B2A] leading-snug">
+                      {entry.item.name}
+                    </h3>
+                    <span className="text-[16px] font-bold text-[#B8292F] tabular-nums shrink-0">
+                      ${entry.item.price.toFixed(2)}
+                    </span>
+                  </div>
+                  {entry.item.description ? (
+                    <p className="mt-1.5 text-[13.5px] text-[#5C5347] leading-relaxed">
+                      {entry.item.description}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-[#0F3B2A]/8 flex items-center justify-between gap-3">
+                  <span className="text-xs font-medium text-[#5C5347]">{entry.eyebrow}</span>
+                  <button
+                    type="button"
+                    onClick={() => onAddToCart(entry.item)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0F3B2A] hover:bg-[#B8292F] text-[#FAF4E8] text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    Add to Bag
+                  </button>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

@@ -5,7 +5,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { IntroAndPillars } from './components/IntroAndPillars';
 import { SignatureShowcase } from './components/SignatureShowcase';
-import { ExperienceShowcase } from './components/ExperienceShowcase';
 import { BuffetSection } from './components/BuffetSection';
 import { FullMenu, type CartMap } from './components/FullMenu';
 import { CraftAndReview } from './components/CraftAndReview';
@@ -90,7 +89,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#050203] text-[#EFE8DB]">
+    <div className="min-h-screen bg-[#FAF4E8] text-[#1D1B18]">
       <Navbar
         cartCount={cartCount}
         cartTotal={cartTotal}
@@ -101,7 +100,6 @@ export default function App() {
         <Hero />
         <IntroAndPillars />
         <SignatureShowcase onAddToCart={handleAddToCart} />
-        <ExperienceShowcase />
         <BuffetSection />
         <FullMenu
           cart={cart}
@@ -123,16 +121,15 @@ export default function App() {
         onClear={handleClear}
       />
 
-      {/* Sharp Architectural Add-to-Bag Toast */}
       <AnimatePresence>
         {toast ? (
           <motion.div
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
-            className="fixed top-[86px] lg:top-[146px] left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-5 py-2.5 bg-black border border-[#C28A36] text-[#EFE8DB] font-display text-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.7)]"
+            className="fixed top-28 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F3B2A] border border-[#E8A028] text-[#FAF4E8] text-xs font-semibold shadow-xl"
           >
-            <Check className="w-3.5 h-3.5 text-[#D9A857]" />
+            <Check className="w-3.5 h-3.5 text-[#F4B94A]" />
             <span>{toast}</span>
           </motion.div>
         ) : null}

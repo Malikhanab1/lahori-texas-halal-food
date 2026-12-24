@@ -1,270 +1,214 @@
-import { useState } from 'react';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
-import { CornerFretwork, MedallionDivider, NotchedPlaque, StarEmblem } from './BrandCrest';
+import { Clock, ExternalLink, Facebook, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { BrandCrest, SpiceRule } from './BrandCrest';
 import { HOURS, RESTAURANT, getColumbusOpenStatus } from '../data/restaurant';
-
-const VISIT_TABS = [
-  {
-    id: 'dine-in',
-    label: 'Main Dining',
-    heading: 'COLUMBUS, OH',
-    note: 'Full 63-item Lahori, BBQ, Cultural & Fast Food menu served fresh daily (closed Mondays).',
-  },
-  {
-    id: 'buffet',
-    label: 'Weekend Buffet',
-    heading: 'SAT & SUN · 11 AM – 3 PM',
-    note: '$16.99 per person — Pakistani food cooked in desi ghee: Lahori Payye, Lahori Channa, Beef Nihari, Halwa Puri, Chicken Haleem & Naan.',
-  },
-  {
-    id: 'catering',
-    label: 'Catering',
-    heading: 'EVENTS & TRAYS',
-    note: 'Weddings, Nikah, Birthday Parties, Corporate Parties & Aftari. Call (614) 670-7868, (614) 701-7191, or (614) 462-0400.',
-  },
-  {
-    id: 'whatsapp',
-    label: 'Order Online',
-    heading: 'WHATSAPP PICKUP',
-    note: 'Build your order in the Order Bag and send it straight to our counter on WhatsApp for fast confirmation.',
-  },
-] as const;
 
 export function VisitAndFooter() {
   const status = getColumbusOpenStatus();
-  const [activeTab, setActiveTab] = useState<(typeof VISIT_TABS)[number]['id']>('dine-in');
-  const currentTab = VISIT_TABS.find((t) => t.id === activeTab)!;
 
   return (
     <>
-      {/* Band 11: Exact Dera Khyber 50/50 Visit Us Split */}
-      <section id="visit" className="bg-black border-b border-[#C28A36] inner-frame">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          {/* Left 50%: Architectural Map Frame + Dedicated Directions Strip */}
-          <div className="flex flex-col lg:border-r border-[#C28A36]">
-            <div className="relative h-[380px] lg:flex-1 lg:min-h-[460px] bg-[#0B0706]">
-              <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                <StarEmblem className="w-12 h-12 mb-4" />
-                <p className="font-display text-2xl text-[#EFE8DB]">Lahori Texas Halal Food</p>
-                <p className="mt-1 font-serif text-[16px] text-[#D9A857]">{RESTAURANT.addressFull}</p>
-              </div>
-              <iframe
-                title="Lahori Texas Halal Food Columbus Map"
-                src={RESTAURANT.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="relative z-10 w-full h-full border-0"
-              />
-            </div>
+      {/* Visit Us Band (Warm Daylight Ivory) */}
+      <section id="visit" className="py-20 md:py-24 bg-[#FAF4E8]">
+        <div className="max-w-7xl mx-auto px-5 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-7">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#B8292F]">
+                  Visit Us
+                </p>
+                <h2 className="mt-2 font-display text-4xl md:text-5xl font-bold text-[#0F3B2A] leading-tight">
+                  Find Us in <span className="italic font-semibold text-[#B8292F]">Columbus</span>
+                </h2>
+                <SpiceRule className="mt-4" />
 
-            <div className="px-6 py-4 bg-[#050203] border-t border-[#C28A36] flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D9A857] shrink-0" />
-                <span className="font-display text-xs uppercase tracking-[0.14em] text-[#EFE8DB]">
-                  {RESTAURANT.address}
-                </span>
-              </div>
-              <a
-                href={RESTAURANT.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-display text-xs uppercase tracking-[0.16em] text-[#D9A857] hover:text-[#ECC474]"
-              >
-                Directions
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right 50%: Visit Us Tabs, Medallion Divider, Hours & CTAs */}
-          <div className="px-6 sm:px-10 lg:px-14 py-16 md:py-20 text-center flex flex-col justify-center">
-            <h2 className="font-display text-4xl md:text-5xl text-[#EFE8DB]">Visit Us</h2>
-
-            <div className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-xl mx-auto w-full">
-              {VISIT_TABS.map((tab) => {
-                const active = tab.id === activeTab;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`py-2.5 px-2 font-display text-[10.5px] uppercase tracking-[0.13em] border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#7D1924] border-[#7D1924] text-[#EFE8DB]'
-                        : 'bg-black border-[#C28A36]/75 text-[#EFE8DB] hover:border-[#ECC474]'
-                    }`}
+                <div className="mt-6 space-y-3 text-sm text-[#2A2621]">
+                  <a
+                    href={RESTAURANT.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-start gap-3 font-medium hover:text-[#B8292F]"
                   >
-                    {tab.label}
-                  </button>
-                );
-              })}
+                    <MapPin className="w-4 h-4 text-[#B8292F] mt-0.5 shrink-0" />
+                    <span>{RESTAURANT.addressFull}</span>
+                  </a>
+                  <a
+                    href={`tel:${RESTAURANT.phoneTel}`}
+                    className="flex items-center gap-3 font-semibold text-[#0F3B2A] hover:text-[#B8292F]"
+                  >
+                    <Phone className="w-4 h-4 text-[#B8292F] shrink-0" />
+                    <span>{RESTAURANT.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={`mailto:${RESTAURANT.email}`}
+                    className="flex items-center gap-3 font-medium hover:text-[#B8292F]"
+                  >
+                    <Mail className="w-4 h-4 text-[#B8292F] shrink-0" />
+                    <span>{RESTAURANT.email}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl p-6 bg-[#FFFDF9] border border-[#0F3B2A]/12 shadow-sm">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#0F3B2A]">
+                    <Clock className="w-4 h-4 text-[#B8292F]" />
+                    Opening Hours
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3B2A]">
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        status.isOpen ? 'bg-emerald-600' : 'bg-[#B8292F]'
+                      }`}
+                    />
+                    {status.statusText}
+                  </span>
+                </div>
+
+                <dl className="space-y-1.5 text-[13.5px]">
+                  {HOURS.map((h) => {
+                    const isToday = h.dayIndex === status.todayIndex;
+                    return (
+                      <div
+                        key={h.day}
+                        className={`flex items-center justify-between px-3 py-1.5 rounded-lg ${
+                          isToday
+                            ? 'bg-[#E8A028]/22 text-[#0F3B2A] font-bold'
+                            : 'text-[#4B4339]'
+                        }`}
+                      >
+                        <dt>
+                          {h.day}
+                          {isToday ? (
+                            <span className="ml-2 text-[10px] uppercase tracking-wider text-[#B8292F]">
+                              Today
+                            </span>
+                          ) : null}
+                        </dt>
+                        <dd className={`tabular-nums ${h.openHour === null ? 'text-[#B8292F] font-semibold' : ''}`}>
+                          {h.label}
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+              </div>
             </div>
 
-            <MedallionDivider className="max-w-md mx-auto w-full my-7" />
-
-            <p className="font-ui text-[11px] uppercase tracking-[0.24em] text-[#D9A857]">
-              {currentTab.heading}
-            </p>
-            <p className="mt-2 font-serif text-[17px] text-[#EFE8DB]/82 max-w-md mx-auto">
-              {currentTab.note}
-            </p>
-
-            {/* Clean Hours Table */}
-            <dl className="mt-7 max-w-md mx-auto w-full border border-[#C28A36]/40 bg-[#080405] text-[13px] font-display">
-              {HOURS.map((h) => {
-                const isToday = h.dayIndex === status.todayIndex;
-                return (
-                  <div
-                    key={h.day}
-                    className={`flex items-center justify-between px-4 py-2 border-b last:border-b-0 border-[#C28A36]/22 ${
-                      isToday ? 'bg-[#7D1924]/35 text-[#ECC474]' : 'text-[#EFE8DB]/85'
-                    }`}
-                  >
-                    <dt>
-                      {h.day}
-                      {isToday ? <span className="ml-2 font-ui text-[9px] uppercase tracking-[0.16em]">(Today)</span> : null}
-                    </dt>
-                    <dd className={`tabular-nums ${h.openHour === null ? 'text-[#D97A73]' : ''}`}>
-                      {h.label}
-                    </dd>
+            <div className="lg:col-span-7 flex flex-col gap-4">
+              <div className="rounded-3xl overflow-hidden border border-[#0F3B2A]/15 bg-[#FFFDF9] shadow-[0_14px_38px_rgba(15,59,42,0.08)] flex flex-col flex-1">
+                <div className="relative h-[320px] lg:flex-1 lg:min-h-[340px] bg-[#F2E8D5]">
+                  <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+                    <MapPin className="w-8 h-8 text-[#B8292F] mb-2" />
+                    <p className="font-display text-2xl font-bold text-[#0F3B2A]">
+                      Lahori Texas Halal Food
+                    </p>
+                    <p className="text-sm text-[#5C5347] mt-1">{RESTAURANT.addressFull}</p>
                   </div>
-                );
-              })}
-            </dl>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <a href={RESTAURANT.whatsappBookingUrl} target="_blank" rel="noreferrer" className="btn-cream">
-                Book via WhatsApp
-              </a>
-              <a href={`tel:${RESTAURANT.phoneTel}`} className="btn-gold-outline">
-                <Phone className="w-3.5 h-3.5" />
-                {RESTAURANT.phoneDisplay}
-              </a>
+                  <iframe
+                    title="Lahori Texas Halal Food Location Map"
+                    src={RESTAURANT.mapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="relative z-10 w-full h-full border-0"
+                  />
+                </div>
+                <div className="px-6 py-4 bg-[#FFFDF9] border-t border-[#0F3B2A]/10 flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-sm font-semibold text-[#0F3B2A]">{RESTAURANT.address}</span>
+                  <a
+                    href={RESTAURANT.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B8292F] hover:bg-[#8E1E23] text-[#FAF4E8] text-xs font-semibold transition-colors"
+                  >
+                    Get Directions
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Band 12: Exact Dera Khyber Architectural Directory Footer */}
-      <footer className="relative bg-black inner-frame overflow-hidden pb-[54px] lg:pb-0">
-        {/* Directory Columns */}
-        <div className="max-w-6xl mx-auto px-6 py-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
-          <div>
-            <p className="font-ui text-[10.5px] uppercase tracking-[0.22em] text-[#D9A857] mb-4">
-              Explore
-            </p>
-            <ul className="space-y-2.5 font-display text-[13px] text-[#EFE8DB]/85">
-              <li><a href="#top" className="hover:text-[#D9A857]">Home</a></li>
-              <li><a href="#featured" className="hover:text-[#D9A857]">Featured Dishes</a></li>
-              <li><a href="#experience" className="hover:text-[#D9A857]">The Experience</a></li>
-              <li><a href="#craft" className="hover:text-[#D9A857]">Our Craft</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-ui text-[10.5px] uppercase tracking-[0.22em] text-[#D9A857] mb-4">
-              Menus
-            </p>
-            <ul className="space-y-2.5 font-display text-[13px] text-[#EFE8DB]/85">
-              <li><a href="#menu" className="hover:text-[#D9A857]">Full Menu (63)</a></li>
-              <li><a href="#buffet" className="hover:text-[#D9A857]">Weekend Buffet</a></li>
-              <li><a href="#weekly-menu" className="hover:text-[#D9A857]">Weekly Food Menu</a></li>
-              <li><a href="#weekly-menu" className="hover:text-[#D9A857]">One Box Iftaar Deal</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-ui text-[10.5px] uppercase tracking-[0.22em] text-[#D9A857] mb-4">
-              Services
-            </p>
-            <ul className="space-y-2.5 font-display text-[13px] text-[#EFE8DB]/85">
-              <li><a href="#catering" className="hover:text-[#D9A857]">Wedding & Nikah</a></li>
-              <li><a href="#catering" className="hover:text-[#D9A857]">Corporate Parties</a></li>
-              <li><a href="#catering" className="hover:text-[#D9A857]">Birthday Events</a></li>
-              <li><a href="#catering" className="hover:text-[#D9A857]">Aftari Boxes</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-ui text-[10.5px] uppercase tracking-[0.22em] text-[#D9A857] mb-4">
-              Connect
-            </p>
-            <ul className="space-y-2.5 font-display text-[13px] text-[#EFE8DB]/85">
-              <li>
-                <a href={RESTAURANT.facebookUrl} target="_blank" rel="noreferrer" className="hover:text-[#D9A857]">
-                  Facebook ↗
+      {/* Grounded Lahori Forest Green Footer */}
+      <footer className="bg-[#0F3B2A] text-[#FAF4E8] border-t-4 border-[#E8A028]">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF4E8]/12">
+            <div className="md:col-span-5 space-y-4">
+              <BrandCrest tone="dark" />
+              <p className="text-sm text-[#DCE8E1]/85 leading-relaxed max-w-sm">
+                Authentic Lahori Pakistani halal cuisine in Columbus, Ohio. Breakfast, Lunch,
+                Dinner, Weekend Desi Ghee Buffet, and Catering.
+              </p>
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <a
+                  href={RESTAURANT.whatsappCommunityUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8A028] hover:bg-[#F4B94A] text-[#0F3B2A] text-xs font-bold transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp Community
                 </a>
-              </li>
-              <li>
-                <a href={RESTAURANT.whatsappCommunityUrl} target="_blank" rel="noreferrer" className="hover:text-[#D9A857]">
-                  WhatsApp Community ↗
+                <a
+                  href={RESTAURANT.facebookUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#FAF4E8]/25 hover:border-[#F4B94A] text-[#FAF4E8] text-xs font-semibold transition-colors"
+                >
+                  <Facebook className="w-3.5 h-3.5 text-[#F4B94A]" />
+                  Facebook
                 </a>
-              </li>
-              <li>
-                <a href={RESTAURANT.mapsUrl} target="_blank" rel="noreferrer" className="hover:text-[#D9A857]">
-                  Google Maps ↗
-                </a>
-              </li>
-            </ul>
+              </div>
+            </div>
+
+            <div className="md:col-span-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F4B94A] mb-3">
+                Explore
+              </p>
+              <ul className="space-y-2 text-sm text-[#DCE8E1]/85">
+                <li><a href="#featured" className="hover:text-[#F4B94A]">Featured Dishes</a></li>
+                <li><a href="#menu" className="hover:text-[#F4B94A]">Full Menu (63)</a></li>
+                <li><a href="#craft" className="hover:text-[#F4B94A]">Our Story</a></li>
+                <li><a href="#catering" className="hover:text-[#F4B94A]">Catering</a></li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-2">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F4B94A] mb-3">
+                Buffet & Deals
+              </p>
+              <ul className="space-y-2 text-sm text-[#DCE8E1]/85">
+                <li><a href="#buffet" className="hover:text-[#F4B94A]">Weekend Buffet</a></li>
+                <li><a href="#weekly-menu" className="hover:text-[#F4B94A]">Weekly Food Menu</a></li>
+                <li><a href="#weekly-menu" className="hover:text-[#F4B94A]">One Box Iftaar Deal</a></li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F4B94A] mb-3">
+                Contact
+              </p>
+              <ul className="space-y-2 text-sm text-[#DCE8E1]/85">
+                <li>{RESTAURANT.address}</li>
+                <li>
+                  <a href={`tel:${RESTAURANT.phoneTel}`} className="text-[#F4B94A] font-semibold">
+                    {RESTAURANT.phoneDisplay}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${RESTAURANT.email}`} className="hover:text-[#F4B94A]">
+                    {RESTAURANT.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="col-span-2 sm:col-span-1">
-            <p className="font-ui text-[10.5px] uppercase tracking-[0.22em] text-[#D9A857] mb-4">
-              Contact Us
-            </p>
-            <ul className="space-y-2.5 font-display text-[13px] text-[#EFE8DB]/85">
-              <li>
-                <a href={`tel:${RESTAURANT.phoneTel}`} className="hover:text-[#D9A857]">
-                  {RESTAURANT.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${RESTAURANT.email}`} className="inline-flex items-center gap-1.5 hover:text-[#D9A857] break-all">
-                  <Mail className="w-3.5 h-3.5 text-[#D9A857] shrink-0" />
-                  {RESTAURANT.email}
-                </a>
-              </li>
-              <li className="text-[#EFE8DB]/65 text-xs pt-1">{RESTAURANT.address}</li>
-            </ul>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#DCE8E1]/70">
+            <p>© {new Date().getFullYear()} {RESTAURANT.fullName}. All rights reserved.</p>
+            <p className="font-urdu text-[16px] text-[#F4B94A]">لاہوری ٹیکساس حلال فوڈ</p>
           </div>
-        </div>
-
-        {/* Giant Outlined Hollow Wordmark Signature */}
-        <div className="relative py-12 md:py-16 px-5 border-t border-[#C28A36]/30 flex flex-wrap items-center justify-center gap-4 sm:gap-7">
-          <span className="font-display wordmark-outline text-[clamp(2.4rem,6.5vw,5.6rem)] leading-none uppercase">
-            Lahori
-          </span>
-          <div className="relative">
-            <div className="absolute inset-0 rounded-full blur-2xl bg-[#7D1924]/55 pointer-events-none" />
-            <StarEmblem variant="burgundy" className="relative w-14 h-14 sm:w-20 sm:h-20" />
-          </div>
-          <span className="font-display wordmark-outline text-[clamp(2.4rem,6.5vw,5.6rem)] leading-none uppercase">
-            Texas
-          </span>
-        </div>
-
-        {/* Bottom Legal Bar with Overlapping Centered Notched Plaque + Corner Fretwork */}
-        <div className="relative border-t border-[#C28A36] min-h-[84px] px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <CornerFretwork className="hidden lg:block absolute bottom-0 left-[34px] w-7 h-7" flipY />
-          <CornerFretwork className="hidden lg:block absolute bottom-0 right-[34px] w-7 h-7" flipX flipY />
-
-          <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-            <NotchedPlaque>
-              <span className="font-display text-[11px] uppercase tracking-[0.18em] text-[#EFE8DB] whitespace-nowrap">
-                Columbus, OH · 2432 Sullivant Ave
-              </span>
-            </NotchedPlaque>
-          </div>
-
-          <p className="font-display text-xs tracking-[0.1em] text-[#EFE8DB]/78">
-            © {new Date().getFullYear()} {RESTAURANT.fullName}
-            <span className="mx-2.5 text-[#C28A36]">◆</span>
-            {RESTAURANT.phoneDisplay}
-          </p>
-
-          <p className="font-display text-xs tracking-[0.1em] text-[#D9A857]">
-            ◆ 100% Zabiha Halal
-          </p>
         </div>
       </footer>
     </>

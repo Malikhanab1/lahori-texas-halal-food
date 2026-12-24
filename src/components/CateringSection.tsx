@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CalendarDays, CheckCircle2, ChevronDown, Mail, MessageCircle, Phone, Users } from 'lucide-react';
-import { MedallionDivider } from './BrandCrest';
+import { SpiceRule } from './BrandCrest';
 import { CATERING_OCCASIONS, RESTAURANT } from '../data/restaurant';
 
 export function CateringSection() {
@@ -36,33 +36,25 @@ export function CateringSection() {
   };
 
   return (
-    <section id="catering" className="bg-black border-b border-[#C28A36] inner-frame">
-      <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left 50%: Image + Occasion Selector + Direct Catering Numbers */}
-        <div className="flex flex-col lg:border-r border-[#C28A36]">
-          <div className="relative min-h-[280px] sm:min-h-[340px] border-b border-[#C28A36]">
-            <img
-              src="/images/hero-banquet.jpg"
-              alt="Catering and group dining trays from Lahori Texas Halal Food"
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover object-right"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
-            <div className="relative z-10 p-8 md:p-12 h-full flex flex-col justify-end">
-              <p className="font-ui text-[11px] uppercase tracking-[0.24em] text-[#D9A857]">
-                We Believe in Serving
-              </p>
-              <h2 className="mt-2 font-display text-3xl md:text-5xl text-[#EFE8DB] leading-tight">
-                Catering & Group Dining
-              </h2>
-              <p className="mt-2 font-serif italic text-[18px] text-[#EFE8DB]/85">
-                Bring the Lahori Taste in your events — we’re just one call away!
-              </p>
-            </div>
-          </div>
+    <section id="catering" className="py-20 md:py-28 bg-lahori-terracotta text-[#FAF4E8]">
+      <div className="max-w-7xl mx-auto px-5 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Occasions & Direct Phone Numbers */}
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F4B94A]">
+              We Believe in Serving
+            </p>
+            <h2 className="mt-2 font-display text-4xl md:text-5xl font-bold text-[#FAF4E8] leading-tight">
+              Bring the <span className="italic font-semibold text-[#F4B94A]">Lahori Taste</span> to
+              Your Events
+            </h2>
+            <SpiceRule tone="dark" className="mt-4" />
+            <p className="mt-4 text-[16px] text-[#FBEFE8]/90 leading-relaxed max-w-xl">
+              From Weddings and Nikah Ceremonies to Corporate Parties, Birthdays, and Aftari — we’re
+              just one call away.
+            </p>
 
-          <div className="p-8 md:p-12 flex-1 flex flex-col justify-between">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {CATERING_OCCASIONS.map((occasion) => {
                 const active = eventType === occasion.name;
                 return (
@@ -70,14 +62,18 @@ export function CateringSection() {
                     key={occasion.name}
                     type="button"
                     onClick={() => setEventType(occasion.name)}
-                    className={`p-4 text-left border transition-colors cursor-pointer ${
+                    className={`p-4 rounded-2xl text-left border transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#7D1924] border-[#D9A857] text-[#EFE8DB]'
-                        : 'bg-[#080405] border-[#C28A36]/45 text-[#EFE8DB] hover:border-[#D9A857]'
+                        ? 'bg-[#E8A028] text-[#0F3B2A] border-[#F4B94A] shadow-lg'
+                        : 'bg-[#5A1417]/65 text-[#FAF4E8] border-[#FAF4E8]/18 hover:border-[#F4B94A]'
                     }`}
                   >
-                    <p className="font-display text-base leading-tight">{occasion.name}</p>
-                    <p className="mt-1 font-serif text-[14px] text-[#EFE8DB]/78 leading-snug">
+                    <p className="font-display font-bold text-lg leading-tight">{occasion.name}</p>
+                    <p
+                      className={`mt-1 text-xs leading-snug ${
+                        active ? 'text-[#0F3B2A]/85' : 'text-[#FBEFE8]/80'
+                      }`}
+                    >
                       {occasion.note}
                     </p>
                   </button>
@@ -85,93 +81,80 @@ export function CateringSection() {
               })}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#C28A36]/40 space-y-2.5">
-              <p className="font-ui text-[10px] uppercase tracking-[0.22em] text-[#D9A857]">
+            <div className="mt-8 p-5 rounded-2xl bg-[#5A1417]/75 border border-[#F4B94A]/30 space-y-2.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F4B94A]">
                 Direct Catering Lines
               </p>
               {RESTAURANT.cateringPhones.map((line) => (
                 <a
                   key={line.tel}
                   href={`tel:${line.tel}`}
-                  className="flex items-center justify-between py-1.5 border-b border-[#C28A36]/20 last:border-0 text-sm text-[#EFE8DB] hover:text-[#D9A857]"
+                  className="flex items-center justify-between py-1.5 border-b border-white/10 last:border-0 text-sm text-[#FAF4E8] hover:text-[#F4B94A]"
                 >
-                  <span className="inline-flex items-center gap-2 font-display">
-                    <Phone className="w-3.5 h-3.5 text-[#D9A857]" />
+                  <span className="inline-flex items-center gap-2 font-semibold">
+                    <Phone className="w-4 h-4 text-[#F4B94A]" />
                     {line.display}
                   </span>
-                  <span className="font-ui text-[10px] uppercase tracking-[0.14em] text-[#D9A857]/80">
-                    {line.label}
-                  </span>
+                  <span className="text-xs text-[#FBEFE8]/75">{line.label}</span>
                 </a>
               ))}
               <a
                 href={`mailto:${RESTAURANT.email}`}
-                className="inline-flex items-center gap-2 pt-2 font-serif text-[16px] text-[#D9A857] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-2 pt-1 text-sm font-semibold text-[#F4B94A] hover:underline"
               >
-                <Mail className="w-3.5 h-3.5" />
+                <Mail className="w-4 h-4" />
                 {RESTAURANT.email}
               </a>
             </div>
           </div>
-        </div>
 
-        {/* Right 50%: Sharp Architectural Catering Quote Form */}
-        <div className="p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-[#050203] border-t lg:border-t-0 border-[#C28A36]">
-          <div className="max-w-lg mx-auto w-full notched-box p-7 sm:p-9">
-            <span className="notched-box-corner notched-box-tl" />
-            <span className="notched-box-corner notched-box-tr" />
-            <span className="notched-box-corner notched-box-bl" />
-            <span className="notched-box-corner notched-box-br" />
+          {/* Right: Warm Ivory Catering Quote Card */}
+          <div className="lg:col-span-6 rounded-3xl p-7 md:p-10 bg-[#FAF4E8] text-[#1D1B18] shadow-[0_24px_60px_rgba(0,0,0,0.28)] border-2 border-[#E8A028]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8292F]">
+              Instant WhatsApp Quote
+            </p>
+            <h3 className="mt-1 font-display text-3xl font-bold text-[#0F3B2A]">
+              Book Your Event
+            </h3>
+            <p className="mt-1.5 text-sm text-[#5C5347]">
+              Tell us about your gathering and send a prefilled catering inquiry in one tap.
+            </p>
 
-            <div className="text-center mb-6">
-              <p className="font-ui text-[10px] uppercase tracking-[0.24em] text-[#D9A857]">
-                Booking Inquiry
-              </p>
-              <h3 className="mt-1.5 font-display text-3xl text-[#EFE8DB]">Order Catering</h3>
-              <MedallionDivider className="max-w-[180px] mx-auto mt-4" />
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                    Your Name *
-                  </span>
+                  <span className="text-xs font-bold text-[#0F3B2A]">Your Name *</span>
                   <input
                     required
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Full name"
-                    className="mt-1.5 w-full h-[44px] px-3.5 bg-black border border-[#C28A36]/75 text-sm font-serif text-[#EFE8DB] placeholder:text-[#EFE8DB]/40 focus:outline-none focus:border-[#ECC474]"
+                    className="mt-1.5 w-full h-[46px] px-4 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] focus:outline-none focus:border-[#0F3B2A]"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                    Phone *
-                  </span>
+                  <span className="text-xs font-bold text-[#0F3B2A]">Phone Number *</span>
                   <input
                     required
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="(614) 555-0192"
-                    className="mt-1.5 w-full h-[44px] px-3.5 bg-black border border-[#C28A36]/75 text-sm font-serif text-[#EFE8DB] placeholder:text-[#EFE8DB]/40 focus:outline-none focus:border-[#ECC474]"
+                    className="mt-1.5 w-full h-[46px] px-4 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] focus:outline-none focus:border-[#0F3B2A]"
                   />
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
                 <label className="block sm:col-span-5">
-                  <span className="block font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                    Event Type
-                  </span>
+                  <span className="block text-xs font-bold text-[#0F3B2A]">Event Type</span>
                   <div className="relative mt-1.5">
                     <select
                       value={eventType}
                       onChange={(e) => setEventType(e.target.value)}
-                      className="w-full h-[44px] pl-3.5 pr-9 bg-black border border-[#C28A36]/75 text-sm font-serif leading-none text-[#EFE8DB] focus:outline-none focus:border-[#ECC474] appearance-none cursor-pointer"
+                      className="w-full h-[46px] pl-3.5 pr-9 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] leading-none focus:outline-none focus:border-[#0F3B2A] appearance-none cursor-pointer"
                     >
                       {CATERING_OCCASIONS.map((o) => (
                         <option key={o.name} value={o.name}>
@@ -179,13 +162,13 @@ export function CateringSection() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="w-4 h-4 text-[#D9A857] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <ChevronDown className="w-4 h-4 text-[#0F3B2A] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </label>
 
                 <label className="block sm:col-span-3">
-                  <span className="inline-flex items-center gap-1 font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                    <Users className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F3B2A]">
+                    <Users className="w-3.5 h-3.5 text-[#B8292F]" />
                     Guests
                   </span>
                   <input
@@ -194,47 +177,48 @@ export function CateringSection() {
                     max="2000"
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
-                    className="mt-1.5 w-full h-[44px] px-3 bg-black border border-[#C28A36]/75 text-sm font-serif text-[#EFE8DB] focus:outline-none focus:border-[#ECC474]"
+                    className="mt-1.5 w-full h-[46px] px-3.5 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] focus:outline-none focus:border-[#0F3B2A]"
                   />
                 </label>
 
                 <label className="block sm:col-span-4">
-                  <span className="inline-flex items-center gap-1 font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                    <CalendarDays className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F3B2A]">
+                    <CalendarDays className="w-3.5 h-3.5 text-[#B8292F]" />
                     Date
                   </span>
                   <input
                     type="date"
                     value={eventDate}
                     onChange={(e) => setEventDate(e.target.value)}
-                    className="mt-1.5 w-full h-[44px] px-3 bg-black border border-[#C28A36]/75 text-sm font-serif text-[#EFE8DB] focus:outline-none focus:border-[#ECC474] [color-scheme:dark]"
+                    className="mt-1.5 w-full h-[46px] px-3 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] focus:outline-none focus:border-[#0F3B2A]"
                   />
                 </label>
               </div>
 
               <label className="block">
-                <span className="font-ui text-[10px] uppercase tracking-[0.18em] text-[#D9A857]">
-                  Menu Notes
-                </span>
+                <span className="text-xs font-bold text-[#0F3B2A]">Preferred Dishes or Notes</span>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Share preferred dishes, tray quantities, or delivery details..."
-                  className="mt-1.5 w-full px-3.5 py-2.5 bg-black border border-[#C28A36]/75 text-sm font-serif text-[#EFE8DB] placeholder:text-[#EFE8DB]/40 focus:outline-none focus:border-[#ECC474] resize-none"
+                  placeholder="Karahi, Biryani, BBQ trays, naan, dessert..."
+                  className="mt-1.5 w-full px-4 py-3 rounded-xl bg-[#FFFDF9] border border-[#0F3B2A]/18 text-sm text-[#1D1B18] focus:outline-none focus:border-[#0F3B2A] resize-none"
                 />
               </label>
 
               {submitted ? (
-                <div className="flex items-center gap-2 p-3 border border-emerald-600/60 bg-emerald-950/40 text-xs font-serif text-emerald-200">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>WhatsApp opened with your catering request summary.</span>
+                <div className="flex items-center gap-2 p-3 rounded-xl bg-[#0F3B2A]/10 text-xs font-semibold text-[#0F3B2A]">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-[#0F3B2A]" />
+                  <span>WhatsApp opened with your event quote summary!</span>
                 </div>
               ) : null}
 
-              <button type="submit" className="btn-cream w-full uppercase tracking-[0.14em] text-xs">
-                <MessageCircle className="w-4 h-4" />
-                Send Catering Inquiry
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 py-4 rounded-full bg-[#0F3B2A] hover:bg-[#16523A] text-[#FAF4E8] text-sm font-semibold transition-colors cursor-pointer shadow-lg"
+              >
+                <MessageCircle className="w-4 h-4 text-[#F4B94A]" />
+                Send Quote on WhatsApp
               </button>
             </form>
           </div>
