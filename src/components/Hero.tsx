@@ -8,15 +8,15 @@ export function Hero() {
 
   return (
     <section id="top" className="relative bg-sandstone-soft overflow-hidden border-b border-[#0F3B2A]/10">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-10 pb-16 md:pt-14 md:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-12 md:pt-10 md:pb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Bright, Warm, Bold Lahori Editorial Story */}
           <div className="lg:col-span-6 relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex flex-wrap items-center gap-3 mb-6"
+              className="flex flex-wrap items-center gap-3 mb-4"
             >
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F3B2A] text-[#FAF4E8] text-[11.5px] font-semibold tracking-wide">
                 <span
@@ -69,7 +69,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.28 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-6 flex flex-wrap items-center gap-3.5"
             >
               <a
                 href="#menu"
@@ -91,7 +91,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-10 pt-7 border-t border-[#0F3B2A]/12 grid grid-cols-3 gap-4 max-w-lg"
+              className="mt-7 pt-5 border-t border-[#0F3B2A]/12 grid grid-cols-3 gap-4 max-w-lg"
             >
               <div>
                 <p className="font-display text-2xl sm:text-3xl font-bold text-[#0F3B2A] leading-none">
@@ -123,11 +123,11 @@ export function Hero() {
           >
             {/* Decorative Offset Marigold Arch Rim */}
             <div
-              className="hidden sm:block absolute -top-3 right-2 lg:right-3 w-[88%] max-w-[500px] h-full mughal-arch border-2 border-[#E8A028] pointer-events-none"
+              className="hidden sm:block absolute -top-3 right-6 lg:right-8 w-[84%] max-w-[450px] h-full mughal-arch border-2 border-[#E8A028] pointer-events-none"
               aria-hidden="true"
             />
 
-            <div className="relative w-full max-w-[520px] aspect-[4/4.6] mughal-arch overflow-hidden shadow-[0_24px_60px_rgba(15,59,42,0.22)] border-4 border-[#FFFDF9] bg-[#0F3B2A]">
+            <div className="relative w-full max-w-[465px] aspect-[4/4.35] mughal-arch overflow-hidden shadow-[0_24px_60px_rgba(15,59,42,0.22)] border-4 border-[#FFFDF9] bg-[#0F3B2A]">
               <img
                 src="/images/hero-banquet.jpg"
                 alt="Lahori Texas Halal Food spread with Mutton Karahi, Beef Nihari, Seekh Kababs, Biryani, and Garlic Naan"

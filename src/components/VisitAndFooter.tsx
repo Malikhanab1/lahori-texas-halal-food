@@ -95,8 +95,8 @@ export function VisitAndFooter() {
             </div>
 
             <div className="lg:col-span-7 flex flex-col gap-4">
-              <div className="rounded-3xl overflow-hidden border border-[#0F3B2A]/15 bg-[#FFFDF9] shadow-[0_14px_38px_rgba(15,59,42,0.08)] flex flex-col flex-1">
-                <div className="relative h-[320px] lg:flex-1 lg:min-h-[340px] bg-[#F2E8D5]">
+              <div className="rounded-3xl overflow-hidden border border-[#0F3B2A]/15 bg-[#FFFDF9] shadow-[0_14px_38px_rgba(15,59,42,0.08)] flex flex-col flex-1 isolate">
+                <div className="relative h-[320px] lg:flex-1 lg:min-h-[340px] bg-[#F2E8D5] overflow-hidden">
                   <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
                     <MapPin className="w-8 h-8 text-[#B8292F] mb-2" />
                     <p className="font-display text-2xl font-bold text-[#0F3B2A]">
