@@ -119,11 +119,13 @@ export function FullMenu({ cart, onAddToCart, onUpdateQty }: FullMenuProps) {
               ) : null}
             </div>
             <p className="text-xs text-[#635649] tabular-nums shrink-0 sm:ml-auto">
-              Showing {totalVisible} {totalVisible === 1 ? 'listing' : 'listings'}
+              {activeCategory === 'all' && !searchQuery.trim()
+                ? '63 unique items across 11 categories'
+                : `Showing ${totalVisible} ${totalVisible === 1 ? 'listing' : 'listings'}`}
             </p>
           </div>
 
-          <div className="mt-4 pt-3.5 border-t border-[#1B140F]/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div className="mt-4 pt-3.5 border-t border-[#1B140F]/10 flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap no-scrollbar">
             {MENU_CATEGORIES.map((cat) => {
               const active = cat.id === activeCategory;
               return (

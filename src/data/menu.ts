@@ -39,10 +39,10 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   { id: 'karahi', label: 'Karahi', shortLabel: 'Karahi', image: '/images/karahi.jpg' },
   { id: 'lahori-khabay', label: 'Lahori Khabay', shortLabel: 'Lahori Khabay', image: '/images/beef-nihari.jpg' },
   { id: 'naan-menu', label: 'Naan Menu', shortLabel: 'Naan Menu', image: '/images/weekend-buffet.jpg' },
-  { id: 'roti-and-paratha', label: 'Roti and Paratha', shortLabel: 'Roti & Paratha', image: '/images/weekend-buffet.jpg' },
+  { id: 'roti-and-paratha', label: 'Roti and Paratha', shortLabel: 'Roti and Paratha', image: '/images/weekend-buffet.jpg' },
   { id: 'rice-and-biryani', label: 'Rice & Biryani', shortLabel: 'Rice & Biryani', image: '/images/hero-banquet.jpg' },
-  { id: 'fast-food-menu', label: 'Fast Food Menu', shortLabel: 'Fast Food', image: '/images/over-rice-crispy.jpg' },
-  { id: 'drinks-and-desserts', label: 'Drinks and Desserts', shortLabel: 'Drinks & Desserts', image: '/images/chai-desserts.jpg' },
+  { id: 'fast-food-menu', label: 'Fast Food Menu', shortLabel: 'Fast Food Menu', image: '/images/over-rice-crispy.jpg' },
+  { id: 'drinks-and-desserts', label: 'Drinks and Desserts', shortLabel: 'Drinks and Desserts', image: '/images/chai-desserts.jpg' },
 ];
 
 export const SIGNATURE_DISHES: {
