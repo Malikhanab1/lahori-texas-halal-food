@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ShoppingBag } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { IntroAndPillars } from './components/IntroAndPillars';
 import { SignatureShowcase } from './components/SignatureShowcase';
+import { ExperienceShowcase } from './components/ExperienceShowcase';
 import { BuffetSection } from './components/BuffetSection';
 import { FullMenu, type CartMap } from './components/FullMenu';
 import { CraftAndReview } from './components/CraftAndReview';
@@ -34,10 +36,6 @@ export default function App() {
     }
   }, [cart]);
 
-  const showToast = (msg: string) => {
-    setToast(msg);
-  };
-
   useEffect(() => {
     if (!toast) return;
     const t = window.setTimeout(() => setToast(null), 2400);
@@ -55,7 +53,7 @@ export default function App() {
         },
       };
     });
-    showToast(`Added ${item.name} to Order Bag`);
+    setToast(`Added ${item.name} to Order Bag`);
   };
 
   const handleUpdateQty = (id: string, delta: number) => {
@@ -92,7 +90,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0E0A08] text-[#F5EFE4]">
+    <div className="min-h-screen bg-[#050203] text-[#EFE8DB]">
       <Navbar
         cartCount={cartCount}
         cartTotal={cartTotal}
@@ -101,7 +99,9 @@ export default function App() {
 
       <main>
         <Hero />
+        <IntroAndPillars />
         <SignatureShowcase onAddToCart={handleAddToCart} />
+        <ExperienceShowcase />
         <BuffetSection />
         <FullMenu
           cart={cart}
@@ -123,36 +123,16 @@ export default function App() {
         onClear={handleClear}
       />
 
-      {/* Floating mobile quick-order bar when bag has items */}
-      <AnimatePresence>
-        {cartCount > 0 && !cartOpen ? (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
-            onClick={() => setCartOpen(true)}
-            className="fixed bottom-5 right-5 z-30 lg:hidden inline-flex items-center gap-3 px-5 py-3.5 rounded-full bg-[#D49B3E] text-[#0E0A08] font-semibold text-xs uppercase tracking-[0.12em] shadow-[0_14px_36px_rgba(0,0,0,0.5)] cursor-pointer"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>{cartCount} items</span>
-            <span className="pl-2.5 border-l border-[#0E0A08]/25 tabular-nums">
-              ${cartTotal.toFixed(2)}
-            </span>
-          </motion.button>
-        ) : null}
-      </AnimatePresence>
-
-      {/* Subtle Add-to-Bag Toast */}
+      {/* Sharp Architectural Add-to-Bag Toast */}
       <AnimatePresence>
         {toast ? (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            className="fixed top-22 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#1B140F]/95 border border-[#D49B3E]/45 text-[#FBF6EC] text-xs font-medium shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            exit={{ opacity: 0, y: -14 }}
+            className="fixed top-[86px] lg:top-[146px] left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-5 py-2.5 bg-black border border-[#C28A36] text-[#EFE8DB] font-display text-xs uppercase tracking-[0.12em] shadow-[0_12px_32px_rgba(0,0,0,0.7)]"
           >
-            <Check className="w-3.5 h-3.5 text-[#EBC47A]" />
+            <Check className="w-3.5 h-3.5 text-[#D9A857]" />
             <span>{toast}</span>
           </motion.div>
         ) : null}
