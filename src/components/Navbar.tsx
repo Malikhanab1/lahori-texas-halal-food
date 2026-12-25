@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { MapPin, Menu, Phone, ShoppingBag, X } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { Menu, Phone, ShoppingBag, X } from 'lucide-react';
 import { BrandCrest } from './BrandCrest';
 import { RESTAURANT, getColumbusOpenStatus } from '../data/restaurant';
 
@@ -11,10 +11,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Featured', href: '#featured' },
-  { label: 'Buffet & Deals', href: '#buffet' },
+  { label: 'Signatures', href: '#featured' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Buffet', href: '#buffet' },
   { label: 'Menu', href: '#menu' },
-  { label: 'Our Story', href: '#craft' },
   { label: 'Catering', href: '#catering' },
   { label: 'Visit', href: '#visit' },
 ];
@@ -24,8 +24,11 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const status = getColumbusOpenStatus();
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -40,85 +43,74 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
 
   return (
     <>
-      <div className="sticky top-0 z-40 no-print">
-        {/* Forest Green Announcement Strip */}
-        <div className="bg-[#0F3B2A] text-[#FAF4E8] text-[11.5px] font-medium py-2 px-4 border-b border-[#E8A028]/35">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1">
-            <span className="inline-flex items-center gap-2 text-center">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F4B94A]" />
-              <span>
-                <strong className="text-[#F4B94A]">Weekend Buffet:</strong> Sat & Sun 11 AM – 3 PM ·{' '}
-                $16.99/person
-              </span>
-            </span>
-            <div className="hidden sm:flex items-center gap-5 text-[#FAF4E8]/90">
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-[#F4B94A]" />
-                {RESTAURANT.address}
-              </span>
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 no-print ${
+          scrolled
+            ? 'bg-[#07130E]/90 backdrop-blur-xl border-b border-[#D4A24C]/22 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+            : 'bg-gradient-to-b from-[#07130E]/90 via-[#07130E]/50 to-transparent py-4 md:py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
+          <a href="#top" aria-label="Lahori Texas Halal Food Home" className="shrink-0">
+            <BrandCrest tone="dark" size="sm" />
+          </a>
+
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+            {NAV_LINKS.map((link) => (
               <a
-                href={`tel:${RESTAURANT.phoneTel}`}
-                className="inline-flex items-center gap-1.5 text-[#F4B94A] hover:text-white transition-colors font-semibold"
+                key={link.href}
+                href={link.href}
+                className="relative py-1 text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#F2ECE1]/85 hover:text-[#E7C073] transition-colors whitespace-nowrap group"
               >
-                <Phone className="w-3 h-3" />
-                {RESTAURANT.phoneDisplay}
+                {link.label}
+                <span className="absolute inset-x-0 -bottom-0.5 h-px bg-[#D4A24C] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
               </a>
-            </div>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href={`tel:${RESTAURANT.phoneTel}`}
+              className="hidden xl:inline-flex items-center gap-2 text-[12px] font-medium tracking-wide text-[#E7C073]/90 hover:text-[#F2ECE1] transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              {RESTAURANT.phoneDisplay}
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenCart}
+              aria-label={`Open Order Bag (${cartCount} items)`}
+              className="btn-saffron inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] font-semibold uppercase tracking-[0.12em] cursor-pointer whitespace-nowrap"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Order Bag</span>
+              {cartCount > 0 ? (
+                <span className="pl-2 border-l border-[#07130E]/25 tabular-nums">
+                  {cartCount} <span className="hidden md:inline">· ${cartTotal.toFixed(2)}</span>
+                </span>
+              ) : (
+                <span className="tabular-nums opacity-70">0</span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="lg:hidden w-10 h-10 rounded-full border border-[#D4A24C]/35 text-[#F2ECE1] inline-flex items-center justify-center hover:border-[#D4A24C] cursor-pointer"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
           </div>
         </div>
 
-        {/* Clean Sunlit Ivory Sticky Header */}
-        <header
-          className={`transition-all duration-300 border-b ${
-            scrolled
-              ? 'bg-[#FAF4E8]/96 backdrop-blur-md border-[#0F3B2A]/12 shadow-[0_6px_24px_rgba(15,59,42,0.08)] py-2.5'
-              : 'bg-[#FAF4E8] border-[#0F3B2A]/10 py-3.5'
-          }`}
-        >
-          <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
-            <a href="#top" aria-label="Lahori Texas Halal Food Home" className="shrink-0">
-              <BrandCrest tone="light" compact={scrolled} />
-            </a>
-
-            <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-[13.5px] font-semibold text-[#2A2621] hover:text-[#B8292F] transition-colors whitespace-nowrap"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={onOpenCart}
-                aria-label={`Open Order Bag (${cartCount} items)`}
-                className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-[#B8292F] hover:bg-[#8E1E23] text-[#FAF4E8] text-[13px] font-semibold transition-all cursor-pointer shadow-[0_6px_18px_rgba(184,41,47,0.22)] whitespace-nowrap"
-              >
-                <ShoppingBag className="w-4 h-4 shrink-0" />
-                <span className="hidden sm:inline">Order Bag</span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FAF4E8]/20 text-[12px] tabular-nums">
-                  {cartCount}
-                  {cartCount > 0 ? <span className="hidden md:inline">· ${cartTotal.toFixed(2)}</span> : null}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open menu"
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#0F3B2A]/20 text-[#0F3B2A] hover:bg-[#0F3B2A]/5 cursor-pointer"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-        </header>
-      </div>
+        {/* Scroll-linked Saffron Progress Hairline */}
+        <motion.div
+          style={{ scaleX }}
+          className="absolute bottom-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-[#9C2F2B] via-[#D4A24C] to-[#E7C073] origin-left"
+        />
+      </header>
 
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
@@ -127,7 +119,7 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#0F3B2A]/55 backdrop-blur-sm"
+            className="fixed inset-0 z-50 lg:hidden bg-black/75 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           >
             <motion.aside
@@ -138,59 +130,62 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
               role="dialog"
               aria-modal="true"
               aria-label="Mobile Navigation"
-              className="ml-auto h-full w-full max-w-sm bg-[#FAF4E8] text-[#1D1B18] border-l border-[#0F3B2A]/15 flex flex-col justify-between p-6 shadow-2xl"
+              className="ml-auto h-full w-full max-w-sm bg-[#07130E] border-l border-[#D4A24C]/25 flex flex-col justify-between p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div>
-                <div className="flex items-center justify-between pb-5 border-b border-[#0F3B2A]/12">
-                  <BrandCrest tone="light" compact />
+                <div className="flex items-center justify-between pb-5 border-b border-white/10">
+                  <BrandCrest tone="dark" size="sm" />
                   <button
                     type="button"
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close navigation menu"
-                    className="w-9 h-9 rounded-full border border-[#0F3B2A]/20 inline-flex items-center justify-center text-[#0F3B2A] cursor-pointer"
+                    className="w-9 h-9 rounded-full border border-[#D4A24C]/35 inline-flex items-center justify-center text-[#F2ECE1] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0F3B2A]/8 text-[11.5px] font-semibold text-[#0F3B2A]">
+                <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#11261D] border border-[#D4A24C]/25 text-[11px] uppercase tracking-[0.14em] text-[#E7C073]">
                   <span
-                    className={`w-2 h-2 rounded-full ${
-                      status.isOpen ? 'bg-emerald-600' : 'bg-[#B8292F]'
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      status.isOpen ? 'bg-emerald-400 animate-pulse' : 'bg-[#D4A24C]'
                     }`}
                   />
                   {status.statusText} · {status.detailText}
                 </div>
 
                 <nav className="mt-7 flex flex-col">
-                  {NAV_LINKS.map((link) => (
-                    <a
+                  {NAV_LINKS.map((link, i) => (
+                    <motion.a
                       key={link.href}
                       href={link.href}
+                      initial={{ opacity: 0, x: 18 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
                       onClick={() => setMobileOpen(false)}
-                      className="py-3.5 border-b border-[#0F3B2A]/10 font-display text-2xl font-semibold text-[#0F3B2A] hover:text-[#B8292F] transition-colors flex items-center justify-between"
+                      className="py-3.5 border-b border-white/8 font-display text-3xl text-[#F2ECE1] hover:text-[#E7C073] transition-colors flex items-center justify-between"
                     >
                       <span>{link.label}</span>
-                      <span className="text-[#E8A028] text-lg">→</span>
-                    </a>
+                      <span className="text-[#D4A24C]/60 text-base">→</span>
+                    </motion.a>
                   ))}
                 </nav>
               </div>
 
-              <div className="pt-5 border-t border-[#0F3B2A]/12 space-y-2.5">
+              <div className="pt-5 border-t border-white/10 space-y-2.5">
                 <a
                   href={`tel:${RESTAURANT.phoneTel}`}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full border border-[#0F3B2A] text-[#0F3B2A] text-sm font-semibold"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full border border-[#D4A24C]/40 text-[#E7C073] text-xs font-semibold uppercase tracking-[0.14em]"
                 >
-                  <Phone className="w-4 h-4" />
+                  <Phone className="w-3.5 h-3.5" />
                   {RESTAURANT.phoneDisplay}
                 </a>
                 <a
                   href={RESTAURANT.whatsappBookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#0F3B2A] text-[#FAF4E8] text-sm font-semibold"
+                  className="btn-saffron w-full inline-flex items-center justify-center py-3 rounded-full text-xs font-semibold uppercase tracking-[0.14em]"
                 >
                   Book via WhatsApp
                 </a>

@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { IntroAndPillars } from './components/IntroAndPillars';
 import { SignatureShowcase } from './components/SignatureShowcase';
+import { ExperienceShowcase } from './components/ExperienceShowcase';
 import { BuffetSection } from './components/BuffetSection';
 import { FullMenu, type CartMap } from './components/FullMenu';
 import { CraftAndReview } from './components/CraftAndReview';
@@ -89,7 +90,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#FAF4E8] text-[#1D1B18]">
+    <div className="min-h-screen bg-[#07130E] text-[#F2ECE1]">
       <Navbar
         cartCount={cartCount}
         cartTotal={cartTotal}
@@ -100,6 +101,7 @@ export default function App() {
         <Hero />
         <IntroAndPillars />
         <SignatureShowcase onAddToCart={handleAddToCart} />
+        <ExperienceShowcase />
         <BuffetSection />
         <FullMenu
           cart={cart}
@@ -127,9 +129,9 @@ export default function App() {
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
-            className="fixed top-28 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F3B2A] border border-[#E8A028] text-[#FAF4E8] text-xs font-semibold shadow-xl"
+            className="fixed top-22 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0C1D16]/95 border border-[#D4A24C]/45 text-[#F6F1E7] text-xs font-medium shadow-2xl backdrop-blur-md"
           >
-            <Check className="w-3.5 h-3.5 text-[#F4B94A]" />
+            <Check className="w-3.5 h-3.5 text-[#E7C073]" />
             <span>{toast}</span>
           </motion.div>
         ) : null}

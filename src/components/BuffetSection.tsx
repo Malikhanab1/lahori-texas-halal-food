@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Calendar, Check, Clock, MessageCircle, Package } from 'lucide-react';
-import { BadshahiMark, SpiceRule } from './BrandCrest';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { Check, Clock, MessageCircle } from 'lucide-react';
+import { BrandLogoMark, SaffronRule } from './BrandCrest';
 import {
   IFTAAR_BOX,
   RESTAURANT,
@@ -15,91 +16,105 @@ export function BuffetSection() {
   const [selectedDay, setSelectedDay] = useState(initialDayIdx);
   const currentSpecial = WEEKLY_LUNCH_SPECIALS[selectedDay] ?? WEEKLY_LUNCH_SPECIALS[1];
 
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
+
   return (
     <section
       id="buffet"
-      className="relative bg-lahori-forest text-[#FAF4E8] py-20 md:py-28 border-y border-[#E8A028]/35 overflow-hidden"
+      className="relative bg-[#07130E] surface-grain py-24 md:py-32 border-b border-[#D4A24C]/18 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F4B94A]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.65 }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
+          <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#D4A24C]">
             Lahori Texas Halal Food Columbus
           </p>
-          <h2 className="mt-2 font-display text-4xl md:text-5xl font-bold text-[#FAF4E8] leading-tight">
-            Weekend Buffet & <span className="italic font-semibold text-[#F4B94A]">Daily Deals</span>
+          <h2 className="mt-2 font-display text-4xl md:text-6xl font-medium text-[#F6F1E7] leading-[1.02]">
+            Weekend Buffet & <span className="italic text-[#E7C073]">Daily Specials</span>
           </h2>
-          <SpiceRule tone="dark" className="justify-center mt-4" />
-          <p className="mt-4 text-[15.5px] text-[#E4ECE7]/85 leading-relaxed">
-            Every Saturday and Sunday, enjoy authentic Pakistani food cooked in desi ghee alongside
-            our weekday employee meals and group Iftaar boxes.
-          </p>
-        </div>
+          <SaffronRule className="justify-center mt-5" />
+        </motion.div>
 
-        {/* Main Weekend Buffet Card */}
-        <div className="rounded-3xl overflow-hidden bg-[#FFFDF9] text-[#1D1B18] shadow-[0_24px_60px_rgba(0,0,0,0.28)] grid grid-cols-1 lg:grid-cols-12 border-2 border-[#E8A028]">
-          <div className="relative lg:col-span-6 min-h-[290px] lg:min-h-[440px]">
-            <img
+        {/* Main Parallax Weekend Buffet Split Card */}
+        <div
+          ref={cardRef}
+          className="rounded-3xl overflow-hidden bg-[#0C1D16] border border-[#D4A24C]/30 shadow-[0_28px_80px_rgba(0,0,0,0.45)] grid grid-cols-1 lg:grid-cols-12"
+        >
+          <div className="relative lg:col-span-6 min-h-[300px] lg:min-h-[460px] overflow-hidden">
+            <motion.img
+              style={{ scale: imgScale }}
               src="/images/weekend-buffet.jpg"
               alt="Weekend Buffet — Halwa Puri, Lahori Payye, Lahori Channa, Beef Nihari, Chicken Haleem, and Naan"
               loading="lazy"
               className="w-full h-full object-cover object-center"
             />
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F3B2A]/92 text-[#F4B94A] text-xs font-semibold shadow-lg">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0C1D16]/75 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#0C1D16]/75" />
+            <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#07130E]/82 backdrop-blur-md border border-[#D4A24C]/40 text-xs font-medium text-[#E7C073]">
               <Clock className="w-3.5 h-3.5" />
               {WEEKEND_BUFFET.schedule}
             </div>
           </div>
 
-          <div className="lg:col-span-6 p-7 md:p-10 flex flex-col justify-between">
+          <div className="lg:col-span-6 p-7 md:p-11 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <BadshahiMark className="w-12 h-12 shrink-0 hidden sm:block" />
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <BrandLogoMark className="w-12 h-12 shrink-0" />
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DC3D38]">
-                      Pakistani Food Cooked in Desi Ghee
+                    <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#D4A24C]">
+                      {WEEKEND_BUFFET.subtitle}
                     </p>
-                    <h3 className="mt-0.5 font-display text-3xl md:text-4xl font-bold text-[#165A2B]">
+                    <h3 className="font-display text-3xl md:text-4xl font-medium text-[#F6F1E7] leading-tight">
                       {WEEKEND_BUFFET.title}
                     </h3>
                   </div>
                 </div>
-                <div className="px-4 py-2.5 rounded-2xl bg-[#E8A028] text-[#0F3B2A] text-center shrink-0">
-                  <span className="block font-display text-3xl font-extrabold leading-none">
+                <div className="text-right pl-4 border-l border-[#D4A24C]/25">
+                  <span className="block font-display text-4xl font-semibold text-[#E7C073] leading-none">
                     ${WEEKEND_BUFFET.price.toFixed(2)}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em]">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#9AA8A0]">
                     Per Person
                   </span>
                 </div>
               </div>
 
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {WEEKEND_BUFFET.items.map((dish) => (
                   <div
                     key={dish}
-                    className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#FAF4E8] border border-[#0F3B2A]/10 font-semibold text-[#0F3B2A] text-[14.5px]"
+                    className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/[0.03] border border-[#D4A24C]/18 text-[#F2ECE1] text-[14px]"
                   >
-                    <Check className="w-4 h-4 text-[#B8292F] shrink-0" />
+                    <Check className="w-4 h-4 text-[#D4A24C] shrink-0" />
                     <span>{dish}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#0F3B2A]/10 flex flex-wrap gap-3">
+            <div className="mt-9 pt-6 border-t border-white/10 flex flex-wrap gap-3">
               <a
                 href={`https://wa.me/${RESTAURANT.whatsappNumber}?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20reserve%20seats%20for%20the%20Weekend%20Buffet.`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B8292F] hover:bg-[#8E1E23] text-[#FAF4E8] text-sm font-semibold transition-colors whitespace-nowrap"
+                className="btn-saffron flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.15em] whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
                 Reserve on WhatsApp
               </a>
               <a
                 href={`tel:${RESTAURANT.phoneTel}`}
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border-2 border-[#0F3B2A] text-[#0F3B2A] hover:bg-[#0F3B2A] hover:text-[#FAF4E8] text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-[#D4A24C]/40 hover:border-[#E7C073] text-[#E7C073] text-xs font-semibold uppercase tracking-[0.15em] transition-colors whitespace-nowrap"
               >
                 Call Now
               </a>
@@ -109,95 +124,112 @@ export function BuffetSection() {
 
         {/* Weekly Food Menu + One Box Iftaar Deal */}
         <div id="weekly-menu" className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7">
-          <div className="lg:col-span-7 rounded-3xl p-7 md:p-9 bg-[#144B36] border border-[#E8A028]/35">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#F4B94A]">
-                  <Calendar className="w-3.5 h-3.5" />
-                  Employees Food Menu
-                </p>
-                <h3 className="mt-1.5 font-display text-3xl font-bold text-[#FAF4E8]">
-                  Weekly Food Menu
-                </h3>
-                <p className="text-xs text-[#DCE8E1] mt-1">
-                  Our Food is not so spicy so everyone can have it · Every Meal is served with{' '}
-                  <strong className="text-[#FAF4E8]">two Naans Chutney and Sauces</strong>
-                </p>
+          <div className="lg:col-span-7 rounded-3xl p-7 md:p-9 bg-[#0C1D16] border border-[#D4A24C]/22 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#D4A24C]">
+                    Employees Food Menu
+                  </p>
+                  <h3 className="mt-1 font-display text-3xl text-[#F6F1E7] font-medium">
+                    Weekly Food Menu
+                  </h3>
+                  <p className="text-xs text-[#9AA8A0] mt-1">
+                    Our Food is not so spicy so everyone can have it · Every Meal is served with{' '}
+                    <strong className="text-[#F2ECE1]">two Naans Chutney and Sauces</strong>
+                  </p>
+                </div>
+                <div className="text-right">
+                  <span className="font-display text-3xl font-semibold text-[#E7C073] leading-none">
+                    $11.99
+                  </span>
+                  <span className="block text-[10px] uppercase tracking-[0.16em] text-[#9AA8A0] mt-0.5">
+                    Per Meal
+                  </span>
+                </div>
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-[#E8A028] text-[#0F3B2A] text-center shrink-0">
-                <span className="block font-display text-2xl font-extrabold leading-none">
-                  $11.99
-                </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.1em]">Per Meal</span>
+
+              {/* Sliding LayoutId Day Selector */}
+              <div className="mt-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-white/10">
+                {WEEKLY_LUNCH_SPECIALS.map((item, idx) => {
+                  const active = idx === selectedDay;
+                  return (
+                    <button
+                      key={item.day}
+                      type="button"
+                      onClick={() => setSelectedDay(idx)}
+                      className={`relative px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap ${
+                        active ? 'text-[#07130E]' : 'text-[#C6D1CA] hover:text-[#E7C073]'
+                      }`}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId="weeklyDayPill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-t-lg bg-[#D4A24C]"
+                        />
+                      ) : null}
+                      <span className="relative z-10">{item.short}</span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
 
-            <div className="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              {WEEKLY_LUNCH_SPECIALS.map((item, idx) => {
-                const active = idx === selectedDay;
-                return (
-                  <button
-                    key={item.day}
-                    type="button"
-                    onClick={() => setSelectedDay(idx)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                      active
-                        ? 'bg-[#E8A028] text-[#0F3B2A] shadow-sm'
-                        : 'bg-[#0F3B2A]/60 text-[#FAF4E8] hover:bg-[#0F3B2A] border border-[#FAF4E8]/15'
-                    }`}
-                  >
-                    {item.short}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-5 rounded-2xl p-6 bg-[#0B2D20] border border-[#E8A028]/25">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F4B94A]">
-                {currentSpecial.day}
-              </p>
-              <h4 className="mt-1 font-display text-3xl font-bold text-[#FAF4E8]">
-                {currentSpecial.dish}
-              </h4>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-[#E4ECE7]/90">
-                {currentSpecial.description}
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentSpecial.day}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-6 p-6 rounded-2xl bg-[#07130E] border border-[#D4A24C]/20"
+                >
+                  <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#D4A24C]">
+                    {currentSpecial.day}
+                  </p>
+                  <h4 className="mt-1.5 font-display text-3xl text-[#F6F1E7] font-medium">
+                    {currentSpecial.dish}
+                  </h4>
+                  <p className="mt-2 text-sm leading-relaxed text-[#C6D1CA] font-light">
+                    {currentSpecial.description}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl p-7 md:p-9 bg-[#FFFDF9] text-[#1D1B18] border border-[#E8A028]/40 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-3xl p-7 md:p-9 bg-gradient-to-br from-[#2C1010] to-[#170909] border border-[#D4A24C]/28 flex flex-col justify-between">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#B8292F]">
-                <Package className="w-3.5 h-3.5" />
+              <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#E7C073]">
                 {IFTAAR_BOX.subtitle}
               </p>
-              <h3 className="mt-1.5 font-display text-3xl font-bold text-[#0F3B2A]">
+              <h3 className="mt-1 font-display text-3xl text-[#F6F1E7] font-medium">
                 {IFTAAR_BOX.title}
               </h3>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl p-4 bg-[#FAF4E8] border border-[#0F3B2A]/10">
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#5C5347]">
-                    For Single Serving
+                <div className="rounded-xl p-4 bg-black/25 border border-white/10">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#D4B8B4]">
+                    Single Serving
                   </span>
-                  <p className="font-display text-3xl font-bold text-[#0F3B2A] mt-1 leading-none">
+                  <p className="font-display text-3xl font-semibold text-[#F6F1E7] mt-1 leading-none">
                     ${IFTAAR_BOX.singlePrice.toFixed(2)}
                   </p>
                 </div>
-                <div className="rounded-2xl p-4 bg-[#E8A028]/18 border border-[#E8A028]/55">
-                  <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#8E5B08]">
-                    For Bulk Order
+                <div className="rounded-xl p-4 bg-[#D4A24C]/16 border border-[#D4A24C]/45">
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#E7C073]">
+                    Bulk Order
                   </span>
-                  <p className="font-display text-3xl font-bold text-[#B8292F] mt-1 leading-none">
+                  <p className="font-display text-3xl font-semibold text-[#E7C073] mt-1 leading-none">
                     ${IFTAAR_BOX.bulkPrice.toFixed(2)}
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-5 space-y-2.5 text-[14px] text-[#F2ECE1]/90 font-light">
                 {IFTAAR_BOX.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-[14px] font-medium text-[#2A2621]">
-                    <span className="w-2 h-2 rounded-full bg-[#B8292F] shrink-0" />
+                  <li key={item} className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rotate-45 bg-[#D4A24C] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -208,9 +240,9 @@ export function BuffetSection() {
               href={`https://wa.me/${RESTAURANT.whatsappNumber}?text=Assalam-o-Alaikum!%20I%20would%20like%20to%20inquire%20about%20the%20One%20Box%20Iftaar%20Deal.`}
               target="_blank"
               rel="noreferrer"
-              className="mt-7 w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#0F3B2A] hover:bg-[#16523A] text-[#FAF4E8] text-sm font-semibold transition-colors"
+              className="mt-7 w-full inline-flex items-center justify-center py-3.5 rounded-full border border-[#D4A24C]/50 hover:bg-[#D4A24C] text-[#E7C073] hover:text-[#07130E] text-xs font-semibold uppercase tracking-[0.15em] transition-all"
             >
-              Order Boxes on WhatsApp
+              Inquire on WhatsApp
             </a>
           </div>
         </div>

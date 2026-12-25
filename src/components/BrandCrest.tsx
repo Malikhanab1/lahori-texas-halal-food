@@ -1,80 +1,71 @@
 interface BrandCrestProps {
-  tone?: 'light' | 'dark';
-  compact?: boolean;
+  tone?: 'dark' | 'light';
   size?: 'sm' | 'md' | 'lg';
 }
 
-export function BadshahiMark({ className = 'w-11 h-11' }: { className?: string }) {
+export function BrandLogoMark({ className = 'w-10 h-10' }: { className?: string }) {
   return (
     <img
       src="/images/lahori-emblem.png"
-      alt="Lahori Texas Halal Food Official Logo"
-      className={`rounded-full object-cover bg-[#F6B948] ring-2 ring-[#F6B948]/80 shadow-sm ${className}`}
+      alt="Lahori Texas Halal Food"
+      className={`rounded-full object-cover ring-1 ring-[#D4A24C]/65 shadow-[0_4px_14px_rgba(0,0,0,0.35)] bg-[#F6B948] ${className}`}
     />
   );
 }
 
-export function BrandCrest({ tone = 'light', compact = false, size }: BrandCrestProps) {
-  const isLight = tone === 'light';
-  const imgSize =
-    size === 'lg'
-      ? 'w-16 h-16'
-      : size === 'sm' || compact
-        ? 'w-10 h-10'
-        : 'w-12 h-12';
-  const textSize =
-    size === 'lg'
-      ? 'text-[26px]'
-      : size === 'sm' || compact
-        ? 'text-[19px]'
-        : 'text-[22px]';
+export function BrandCrest({ tone = 'dark', size = 'md' }: BrandCrestProps) {
+  const isDark = tone === 'dark';
+  const markSize = size === 'lg' ? 'w-14 h-14' : size === 'sm' ? 'w-9 h-9' : 'w-10 h-10';
+  const wordSize =
+    size === 'lg' ? 'text-[26px]' : size === 'sm' ? 'text-[18px]' : 'text-[20px]';
 
   return (
     <div className="inline-flex items-center gap-3 select-none">
-      <BadshahiMark className={`${imgSize} shrink-0`} />
+      <BrandLogoMark className={`${markSize} shrink-0`} />
       <div className="flex flex-col leading-none">
-        <span className="flex items-baseline gap-1.5">
-          <span
-            className={`font-display font-bold tracking-tight ${textSize} ${
-              isLight ? 'text-[#165A2B]' : 'text-[#FAF4E8]'
-            }`}
-          >
-            Lahori
-          </span>
-          <span
-            className={`font-display italic font-semibold ${textSize} ${
-              isLight ? 'text-[#DC3D38]' : 'text-[#F6B948]'
-            }`}
-          >
-            Texas
-          </span>
-        </span>
         <span
-          className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
-            isLight ? 'text-[#5C5347]' : 'text-[#F6B948]'
+          className={`font-display font-semibold tracking-[0.06em] ${wordSize} ${
+            isDark ? 'text-[#F2ECE1]' : 'text-[#161B18]'
           }`}
         >
-          Halal Food · Columbus, OH
+          Lahori <span className={`italic ${isDark ? 'text-[#E7C073]' : 'text-[#9C2F2B]'}`}>Texas</span>
+        </span>
+        <span
+          className={`mt-1 text-[9.5px] font-medium uppercase tracking-[0.26em] ${
+            isDark ? 'text-[#9AA8A0]' : 'text-[#5A655E]'
+          }`}
+        >
+          Halal Dining · Columbus
         </span>
       </div>
     </div>
   );
 }
 
-export function SpiceRule({
+export function SaffronRule({
   className = '',
-  tone = 'light',
+  tone = 'dark',
 }: {
   className?: string;
-  tone?: 'light' | 'dark';
+  tone?: 'dark' | 'light';
 }) {
-  const bar = tone === 'light' ? 'bg-[#DC3D38]/40' : 'bg-[#F6B948]/50';
-  const dot = tone === 'light' ? 'bg-[#F6B948]' : 'bg-[#F6B948]';
   return (
-    <div className={`flex items-center gap-2.5 ${className}`} aria-hidden="true">
-      <span className={`h-[2px] w-10 rounded-full ${bar}`} />
-      <span className={`w-2 h-2 rounded-full ${dot}`} />
-      <span className={`h-[2px] w-10 rounded-full ${bar}`} />
+    <div className={`flex items-center gap-3 ${className}`} aria-hidden="true">
+      <span
+        className={`h-px flex-1 max-w-[72px] ${
+          tone === 'dark' ? 'bg-[#D4A24C]/45' : 'bg-[#9C2F2B]/35'
+        }`}
+      />
+      <span
+        className={`w-1.5 h-1.5 rotate-45 ${
+          tone === 'dark' ? 'bg-[#D4A24C]' : 'bg-[#9C2F2B]'
+        }`}
+      />
+      <span
+        className={`h-px flex-1 max-w-[72px] ${
+          tone === 'dark' ? 'bg-[#D4A24C]/45' : 'bg-[#9C2F2B]/35'
+        }`}
+      />
     </div>
   );
 }

@@ -1,49 +1,55 @@
-import { Flame, HeartHandshake, ShieldCheck, UtensilsCrossed } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { SaffronRule } from './BrandCrest';
 
 export function IntroAndPillars() {
-  const pillars = [
-    {
-      icon: UtensilsCrossed,
-      title: 'Breakfast, Lunch & Dinner',
-      desc: 'Full desi menu alongside fast-food favorites under one roof.',
-    },
-    {
-      icon: ShieldCheck,
-      title: '100% Halal Ingredients',
-      desc: 'Fresh chicken, mutton, goat meat, dairy, and whole Lahori spices.',
-    },
-    {
-      icon: Flame,
-      title: 'Cooked in Desi Ghee',
-      desc: 'Weekend buffet served fresh every Saturday & Sunday, 11 AM – 3 PM.',
-    },
-    {
-      icon: HeartHandshake,
-      title: 'We Believe in Serving',
-      desc: 'Warm dine-in, quick takeout, and catering across Columbus, OH.',
-    },
-  ];
-
   return (
-    <section className="bg-[#FFFDF9] border-b border-[#0F3B2A]/10 py-14 md:py-16">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {pillars.map(({ icon: Icon, title, desc }) => (
-          <div
-            key={title}
-            className="flex items-start gap-4 p-5 rounded-2xl bg-[#FAF4E8] border border-[#0F3B2A]/8"
-          >
-            <div className="w-11 h-11 rounded-xl bg-[#0F3B2A] text-[#F4B94A] flex items-center justify-center shrink-0">
-              <Icon className="w-5 h-5" />
+    <>
+      {/* Subtle Luxury Marquee Ribbon */}
+      <div className="bg-[#0C1D16] border-b border-[#D4A24C]/20 py-3.5 overflow-hidden select-none">
+        <div className="flex w-max animate-marquee-smooth items-center gap-10 font-display italic text-[19px] text-[#E7C073]/90 whitespace-nowrap">
+          {[...Array(2)].map((_, loopIdx) => (
+            <div key={loopIdx} className="flex items-center gap-10">
+              {[
+                'Beef Nihari',
+                'Goat (Mutton) Karahi',
+                'Weekend Desi Ghee Buffet',
+                'Halwa Puri',
+                'Malai Boti [6Pcs]',
+                'Chicken Biryani',
+                'Gol Guppy Plate',
+                'Special Lahori Chai',
+                'Wedding & Nikah Catering',
+              ].map((dish) => (
+                <span key={`${loopIdx}-${dish}`} className="inline-flex items-center gap-10">
+                  <span>{dish}</span>
+                  <span className="w-1.5 h-1.5 rotate-45 bg-[#9C2F2B]" />
+                </span>
+              ))}
             </div>
-            <div>
-              <h3 className="font-display font-bold text-[18px] text-[#0F3B2A] leading-tight">
-                {title}
-              </h3>
-              <p className="mt-1 text-[13px] leading-relaxed text-[#5C5347]">{desc}</p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </section>
+
+      {/* Minimalist Editorial Statement */}
+      <section className="relative bg-[#07130E] surface-grain py-24 md:py-32 px-5 border-b border-white/8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl mx-auto text-center"
+        >
+          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#D4A24C]">
+            Beyond the Plate — A Journey of Flavors
+          </p>
+          <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.3rem)] font-medium leading-[1.22] text-[#F6F1E7]">
+            Creating memories through traditional spice innovation —{' '}
+            <span className="italic text-[#E7C073]">Breakfast, Lunch, Dinner & Catering</span>{' '}
+            honoring the unmistakable warmth of Lahore.
+          </h2>
+          <SaffronRule className="justify-center mt-8" />
+        </motion.div>
+      </section>
+    </>
   );
 }

@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", serif;
 
-  /* Authentic Lahori Texas Brand Palette (derived from real emblem & Badshahi heritage) */
-  --color-sandstone: #faf4e8;
-  --color-sandstone-deep: #f2e8d5;
-  --color-ivory-card: #fffdf9;
-  --color-forest: #0f3b2a;
-  --color-forest-mid: #16523a;
-  --color-forest-soft: #1f694b;
-  --color-terracotta: #b8292f;
-  --color-terracotta-dark: #8e1e23;
-  --color-marigold: #e8a028;
-  --color-marigold-bright: #f4b94a;
-  --color-espresso: #1d1b18;
-  --color-earth-muted: #5c5347;
+  /* Modern Michelin-grade Lahori Palette: Shalimar Night Emerald, Burnished Saffron, Badshahi Ruby */
+  --color-emerald-night: #07130e;
+  --color-emerald-pine: #0c1d16;
+  --color-emerald-surface: #11261d;
+  --color-emerald-glow: #1b3d2f;
+  --color-alabaster: #f3ece0;
+  --color-alabaster-card: #faf6ef;
+  --color-saffron: #d4a24c;
+  --color-saffron-light: #e7c073;
+  --color-ruby: #9c2f2b;
+  --color-ruby-bright: #b83b36;
+  --color-ivory: #f2ece1;
+  --color-sage-muted: #9aa8a0;
+  --color-ink-charcoal: #161b18;
 }
 
 @layer base {
   html {
-    background-color: #faf4e8;
-    color: #1d1b18;
+    background-color: #07130e;
+    color: #f2ece1;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #faf4e8;
-    color: #1d1b18;
+    background-color: #07130e;
+    color: #f2ece1;
     overflow-x: hidden;
   }
 }
@@ -45,57 +46,100 @@
   font-family: var(--font-urdu);
 }
 
-/* Signature Mughal Badshahi Arch Mask */
-.mughal-arch {
-  border-top-left-radius: 999px;
-  border-top-right-radius: 999px;
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
-}
-
-.mughal-arch-sm {
-  border-top-left-radius: 140px;
-  border-top-right-radius: 140px;
-  border-bottom-left-radius: 16px;
-  border-bottom-right-radius: 16px;
-}
-
-/* Warm daylight sandstone texture */
-.bg-sandstone-soft {
-  background-color: #faf4e8;
+/* Subtle organic grain overlay for tactile luxury depth */
+.surface-grain {
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(232, 160, 40, 0.11) 0%, transparent 40%),
-    radial-gradient(circle at 88% 82%, rgba(184, 41, 47, 0.06) 0%, transparent 42%);
+    radial-gradient(circle at 80% 10%, rgba(212, 162, 76, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(156, 47, 43, 0.09) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
-/* Subtle Lahori botanical geometric tile for forest green bands */
-.bg-lahori-forest {
-  background-color: #0f3b2a;
+/* Subtle alabaster stone surface for printed menu contrast */
+.surface-alabaster {
+  background-color: #f3ece0;
   background-image:
-    radial-gradient(circle at 85% 15%, rgba(232, 160, 40, 0.16) 0%, transparent 48%),
-    radial-gradient(circle at 10% 90%, rgba(184, 41, 47, 0.14) 0%, transparent 42%),
-    url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E8A028' stroke-opacity='0.065' stroke-width='0.8'%3E%3Cpath d='M24 2C16 10 12 18 12 24C12 30 16 38 24 46C32 38 36 30 36 24C36 18 32 10 24 2Z'/%3E%3Ccircle cx='24' cy='24' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(circle at 15% 15%, rgba(212, 162, 76, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(27, 61, 47, 0.06) 0%, transparent 42%);
 }
 
-/* Warm spiced terracotta catering band */
-.bg-lahori-terracotta {
-  background-color: #7c1e22;
-  background-image:
-    radial-gradient(circle at 18% 20%, rgba(232, 160, 40, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 88% 80%, rgba(15, 59, 42, 0.25) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='22' cy='22' r='1.2' fill='%23F4B94A' fill-opacity='0.14'/%3E%3C/svg%3E");
+/* Dotted editorial leader */
+.menu-leader {
+  background-image: radial-gradient(circle, rgba(22, 27, 24, 0.25) 1px, transparent 1.1px);
+  background-position: bottom 5px left 0;
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
 }
 
-/* Marquee ticker animation */
-@keyframes marqueeScroll {
+/* Cinematic Hero Ambiance (inspired by live grill motion, Pause/Play toggleable) */
+@keyframes kenBurnsLuxury {
+  0% { transform: scale(1.03) translate3d(0, 0, 0); }
+  50% { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.03) translate3d(0, 0, 0); }
+}
+
+@keyframes hearthGlow {
+  0%, 100% { opacity: 0.35; transform: scale(0.95); }
+  50% { opacity: 0.68; transform: scale(1.08); }
+}
+
+@keyframes steamDrift {
+  0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+  35% { opacity: 0.24; }
+  100% { opacity: 0; transform: translateY(-110px) scale(1.38); }
+}
+
+@keyframes dustFloat {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  30% { opacity: 0.75; }
+  100% { opacity: 0; transform: translateY(-120px) translateX(18px); }
+}
+
+@keyframes marqueeSmooth {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-.animate-marquee {
-  animation: marqueeScroll 32s linear infinite;
+
+.hero-ken-burns {
+  animation: kenBurnsLuxury 26s ease-in-out infinite;
+  will-change: transform;
 }
-.animate-marquee:hover {
+.hearth-pulse {
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.28) 0%, rgba(156, 47, 43, 0.16) 40%, transparent 72%);
+  animation: hearthGlow 6s ease-in-out infinite;
+}
+.steam-drift {
+  animation: steamDrift 8s ease-in-out infinite;
+}
+.dust-particle {
+  animation: dustFloat 9s linear infinite;
+}
+.animate-marquee-smooth {
+  animation: marqueeSmooth 38s linear infinite;
+}
+.animate-marquee-smooth:hover {
   animation-play-state: paused;
+}
+
+.motion-paused .hero-ken-burns,
+.motion-paused .hearth-pulse,
+.motion-paused .steam-drift,
+.motion-paused .dust-particle {
+  animation-play-state: paused !important;
+}
+
+/* Luxury shimmer button */
+.btn-saffron {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #d4a24c 0%, #e7c073 50%, #d4a24c 100%);
+  background-size: 200% 100%;
+  color: #07130e;
+  transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+.btn-saffron:hover {
+  background-position: 100% 0;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(212, 162, 76, 0.28);
 }
 
 /* Hide scrollbars cleanly */
@@ -107,7 +151,6 @@
   scrollbar-width: none;
 }
 
-/* Print menu cleanly */
 @media print {
   header,
   footer,
