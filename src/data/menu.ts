@@ -213,6 +213,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['cultural-dishes'],
     primaryCategory: 'cultural-dishes',
     price: 14.99,
+    image: '/images/palak-chicken.jpg',
   },
   {
     id: 'chicken-tikka-masala',
@@ -242,6 +243,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['cultural-dishes'],
     primaryCategory: 'cultural-dishes',
     price: 13.99,
+    image: '/images/lahori-chanay.jpg',
   },
   {
     id: 'lahori-murgh-channay',
@@ -286,6 +288,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['desi-dishes'],
     primaryCategory: 'desi-dishes',
     price: 15.99,
+    image: '/images/chicken-qorma.jpg',
   },
   {
     id: 'mutton-qorma',
@@ -293,6 +296,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['desi-dishes'],
     primaryCategory: 'desi-dishes',
     price: 17.99,
+    image: '/images/beef-qorma.jpg',
   },
 
   // Karahi (3)
@@ -337,7 +341,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['lahori-khabay'],
     primaryCategory: 'lahori-khabay',
     price: 16.99,
-    image: '/images/weekend-buffet.jpg',
+    image: '/images/lahori-paye.jpg',
   },
   {
     id: 'goat-paye',
@@ -345,7 +349,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['lahori-khabay'],
     primaryCategory: 'lahori-khabay',
     price: 19.99,
-    image: '/images/weekend-buffet.jpg',
+    image: '/images/lahori-paye.jpg',
   },
 
   // Naan Menu (7)
@@ -423,7 +427,7 @@ export const MENU_ITEMS: MenuItem[] = [
     primaryCategory: 'rice-and-biryani',
     price: 14.99,
     description: 'Chicken prepared with Special Spices then steamed in Rice.',
-    image: '/images/hero-banquet.jpg',
+    image: '/images/chicken-biryani.jpg',
   },
   {
     id: 'chicken-over-rice',

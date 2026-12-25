@@ -178,34 +178,55 @@ export function BuffetSection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentSpecial.day}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3 }}
-                  className="mt-6 p-6 rounded-2xl bg-[#07130E] border border-[#D4A24C]/20"
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-6 rounded-2xl overflow-hidden bg-[#07130E] border border-[#D4A24C]/25 grid grid-cols-1 sm:grid-cols-12"
                 >
-                  <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#D4A24C]">
-                    {currentSpecial.day}
-                  </p>
-                  <h4 className="mt-1.5 font-display text-3xl text-[#F6F1E7] font-medium">
-                    {currentSpecial.dish}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#C6D1CA] font-light">
-                    {currentSpecial.description}
-                  </p>
+                  <div className="relative sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:min-h-[210px] overflow-hidden">
+                    <img
+                      src={currentSpecial.image}
+                      alt={`${currentSpecial.day} — ${currentSpecial.dish}`}
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07130E]/60 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-[#07130E]/50" />
+                  </div>
+                  <div className="sm:col-span-7 p-6 flex flex-col justify-center">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#D4A24C]">
+                      {currentSpecial.day}
+                    </p>
+                    <h4 className="mt-1.5 font-display text-3xl text-[#F6F1E7] font-medium">
+                      {currentSpecial.dish}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C6D1CA] font-light">
+                      {currentSpecial.description}
+                    </p>
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl p-7 md:p-9 bg-gradient-to-br from-[#2C1010] to-[#170909] border border-[#D4A24C]/28 flex flex-col justify-between">
-            <div>
-              <p className="text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#E7C073]">
+          <div className="lg:col-span-5 rounded-3xl overflow-hidden bg-gradient-to-br from-[#2C1010] to-[#170909] border border-[#D4A24C]/28 flex flex-col justify-between">
+            <div className="relative aspect-[16/9] overflow-hidden border-b border-[#D4A24C]/20">
+              <img
+                src={IFTAAR_BOX.image}
+                alt="One Box Iftaar Deal — Samosa, Pakora, Main Dish, Channa or Mutter Pulao, Khajoor, and Naan"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2C1010] via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-6 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#E7C073]">
                 {IFTAAR_BOX.subtitle}
-              </p>
-              <h3 className="mt-1 font-display text-3xl text-[#F6F1E7] font-medium">
-                {IFTAAR_BOX.title}
-              </h3>
+              </span>
+            </div>
+
+            <div className="p-7 md:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-3xl text-[#F6F1E7] font-medium">
+                  {IFTAAR_BOX.title}
+                </h3>
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <div className="rounded-xl p-4 bg-black/25 border border-white/10">
@@ -244,6 +265,7 @@ export function BuffetSection() {
             >
               Inquire on WhatsApp
             </a>
+            </div>
           </div>
         </div>
       </div>
