@@ -148,12 +148,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.82 }}
-            className="mt-6 flex flex-wrap items-center gap-4"
+            className="mt-6"
           >
-            <SaffronRule />
-            <span className="font-urdu text-[21px] text-[#F2ECE1]/90 leading-relaxed">
-              لاہوری ٹیکساس حلال فوڈ
-            </span>
+            <SaffronRule className="max-w-[180px]" />
           </motion.div>
 
           <motion.p

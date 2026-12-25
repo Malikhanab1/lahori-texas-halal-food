@@ -3,7 +3,6 @@
 @theme {
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-urdu: "Noto Nastaliq Urdu", serif;
 
   /* Modern Michelin-grade Lahori Palette: Shalimar Night Emerald, Burnished Saffron, Badshahi Ruby */
   --color-emerald-night: #07130e;
@@ -41,9 +40,6 @@
 }
 .font-sans {
   font-family: var(--font-sans);
-}
-.font-urdu {
-  font-family: var(--font-urdu);
 }
 
 /* Subtle organic grain overlay for tactile luxury depth */

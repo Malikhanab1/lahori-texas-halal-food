@@ -114,7 +114,9 @@ export function Footer() {
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8C9A92]">
           <p>© {new Date().getFullYear()} {RESTAURANT.fullName}. All rights reserved.</p>
-          <p className="font-urdu text-[16px] text-[#E7C073]">لاہوری ٹیکساس حلال فوڈ</p>
+          <p className="text-[#E7C073] tracking-[0.14em] uppercase text-[10.5px]">
+            100% Zabiha Halal · Columbus, OH
+          </p>
         </div>
       </div>
     </footer>

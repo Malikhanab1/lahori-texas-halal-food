@@ -149,7 +149,9 @@ export function VisitAndFooter() {
           </div>
 
           <div className="text-center md:text-right">
-            <p className="font-urdu text-[17px] text-[#E7C073]">لاہوری ٹیکساس حلال فوڈ</p>
+            <p className="text-[#E7C073] tracking-[0.14em] uppercase text-[10.5px]">
+              100% Zabiha Halal · Columbus, OH
+            </p>
             <p className="text-xs text-[#8C9A92] mt-1">
               © {new Date().getFullYear()} {RESTAURANT.fullName}
             </p>
