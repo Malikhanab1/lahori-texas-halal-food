@@ -1,22 +1,36 @@
 import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { IntroAndPillars } from './components/IntroAndPillars';
-import { SignatureShowcase } from './components/SignatureShowcase';
-import { ExperienceShowcase } from './components/ExperienceShowcase';
-import { BuffetSection } from './components/BuffetSection';
-import { FullMenu, type CartMap } from './components/FullMenu';
-import { CraftAndReview } from './components/CraftAndReview';
-import { CateringSection } from './components/CateringSection';
-import { VisitAndFooter } from './components/VisitAndFooter';
+import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
+import type { CartMap } from './components/FullMenu';
+import { HomePage } from './pages/HomePage';
+import { MenuPage } from './pages/MenuPage';
+import { BuffetPage } from './pages/BuffetPage';
+import { CateringPage } from './pages/CateringPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
 import type { MenuItem } from './data/menu';
 
 const CART_STORAGE_KEY = 'lahori_texas_order_bag_v1';
 
-export default function App() {
+function PageTransition({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function AppShell() {
+  const location = useLocation();
   const [cart, setCart] = useState<CartMap>(() => {
     try {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
@@ -27,6 +41,10 @@ export default function App() {
   });
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
 
   useEffect(() => {
     try {
@@ -90,29 +108,84 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#07130E] text-[#F2ECE1]">
+    <div className="min-h-screen flex flex-col bg-[#07130E] text-[#F2ECE1]">
       <Navbar
         cartCount={cartCount}
         cartTotal={cartTotal}
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <main>
-        <Hero />
-        <IntroAndPillars />
-        <SignatureShowcase onAddToCart={handleAddToCart} />
-        <ExperienceShowcase />
-        <BuffetSection />
-        <FullMenu
-          cart={cart}
-          onAddToCart={handleAddToCart}
-          onUpdateQty={handleUpdateQty}
-        />
-        <CraftAndReview />
-        <CateringSection />
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route
+              path="/"
+              element={
+                <PageTransition>
+                  <HomePage onAddToCart={handleAddToCart} />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/menu"
+              element={
+                <PageTransition>
+                  <MenuPage
+                    cart={cart}
+                    cartCount={cartCount}
+                    cartTotal={cartTotal}
+                    onAddToCart={handleAddToCart}
+                    onUpdateQty={handleUpdateQty}
+                    onOpenCart={() => setCartOpen(true)}
+                  />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/buffet"
+              element={
+                <PageTransition>
+                  <BuffetPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/catering"
+              element={
+                <PageTransition>
+                  <CateringPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <PageTransition>
+                  <AboutPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="/contact"
+              element={
+                <PageTransition>
+                  <ContactPage />
+                </PageTransition>
+              }
+            />
+            <Route
+              path="*"
+              element={
+                <PageTransition>
+                  <HomePage onAddToCart={handleAddToCart} />
+                </PageTransition>
+              }
+            />
+          </Routes>
+        </AnimatePresence>
       </main>
 
-      <VisitAndFooter />
+      <Footer />
 
       <CartDrawer
         isOpen={cartOpen}
@@ -137,5 +210,13 @@ export default function App() {
         ) : null}
       </AnimatePresence>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

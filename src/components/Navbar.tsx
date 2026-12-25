@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Phone, ShoppingBag, X } from 'lucide-react';
 import { BrandCrest } from './BrandCrest';
@@ -11,17 +12,18 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Signatures', href: '#featured' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Buffet', href: '#buffet' },
-  { label: 'Menu', href: '#menu' },
-  { label: 'Catering', href: '#catering' },
-  { label: 'Visit', href: '#visit' },
+  { label: 'Home', to: '/' },
+  { label: 'Menu', to: '/menu' },
+  { label: 'Buffet', to: '/buffet' },
+  { label: 'Catering', to: '/catering' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
   const status = getColumbusOpenStatus();
 
   const { scrollYProgress } = useScroll();
@@ -35,6 +37,10 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
   }, []);
 
   useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
@@ -45,27 +51,41 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 no-print ${
-          scrolled
-            ? 'bg-[#07130E]/90 backdrop-blur-xl border-b border-[#D4A24C]/22 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
+          scrolled || location.pathname !== '/'
+            ? 'bg-[#07130E]/92 backdrop-blur-xl border-b border-[#D4A24C]/22 py-3 shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
             : 'bg-gradient-to-b from-[#07130E]/90 via-[#07130E]/50 to-transparent py-4 md:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
-          <a href="#top" aria-label="Lahori Texas Halal Food Home" className="shrink-0">
+          <Link to="/" aria-label="Lahori Texas Halal Food Home" className="shrink-0">
             <BrandCrest tone="dark" size="sm" />
-          </a>
+          </Link>
 
           <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="relative py-1 text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#F2ECE1]/85 hover:text-[#E7C073] transition-colors whitespace-nowrap group"
-              >
-                {link.label}
-                <span className="absolute inset-x-0 -bottom-0.5 h-px bg-[#D4A24C] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const active =
+                link.to === '/'
+                  ? location.pathname === '/'
+                  : location.pathname.startsWith(link.to);
+              return (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className={`relative py-1.5 text-[11.5px] font-medium uppercase tracking-[0.18em] transition-colors whitespace-nowrap ${
+                    active ? 'text-[#E7C073]' : 'text-[#F2ECE1]/82 hover:text-[#E7C073]'
+                  }`}
+                >
+                  {link.label}
+                  {active ? (
+                    <motion.span
+                      layoutId="activeNavUnderline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#D4A24C]"
+                    />
+                  ) : null}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
@@ -157,18 +177,25 @@ export function Navbar({ cartCount, cartTotal, onOpenCart }: NavbarProps) {
 
                 <nav className="mt-7 flex flex-col">
                   {NAV_LINKS.map((link, i) => (
-                    <motion.a
-                      key={link.href}
-                      href={link.href}
+                    <motion.div
+                      key={link.to}
                       initial={{ opacity: 0, x: 18 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05 }}
-                      onClick={() => setMobileOpen(false)}
-                      className="py-3.5 border-b border-white/8 font-display text-3xl text-[#F2ECE1] hover:text-[#E7C073] transition-colors flex items-center justify-between"
                     >
-                      <span>{link.label}</span>
-                      <span className="text-[#D4A24C]/60 text-base">→</span>
-                    </motion.a>
+                      <Link
+                        to={link.to}
+                        onClick={() => setMobileOpen(false)}
+                        className={`py-3.5 border-b border-white/8 font-display text-3xl transition-colors flex items-center justify-between ${
+                          location.pathname === link.to
+                            ? 'text-[#E7C073]'
+                            : 'text-[#F2ECE1] hover:text-[#E7C073]'
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-[#D4A24C]/60 text-base">→</span>
+                      </Link>
+                    </motion.div>
                   ))}
                 </nav>
               </div>

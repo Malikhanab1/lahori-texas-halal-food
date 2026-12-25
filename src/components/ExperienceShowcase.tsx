@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
@@ -11,7 +12,7 @@ const CHAPTERS = [
     description:
       'From Chicken, Beef, and Goat (Mutton) Karahi seared by the pound to overnight Beef Nihari, Beef Paye, and Goat Paye — every pot carries the bold warmth of traditional Lahore.',
     cta: 'Explore the Menu',
-    href: '#menu',
+    href: '/menu',
     image: '/images/karahi.jpg',
   },
   {
@@ -22,7 +23,7 @@ const CHAPTERS = [
     description:
       'Flame-roasted Malai Boti [6Pcs], Chicken Boti [6Pcs], Beef Kabab [2Pcs], Chicken Kabab [2Pcs], and tandoori leg & chest quarters served piping hot off glowing coals.',
     cta: 'Order BBQ & Grill',
-    href: '#menu',
+    href: '/menu',
     image: '/images/bbq-platter.jpg',
   },
   {
@@ -33,7 +34,7 @@ const CHAPTERS = [
     description:
       'Pakistani food cooked in desi ghee for $16.99 per person from 11 AM to 3 PM — Lahori Payye, Lahori Channa, Beef Nihari, Halwa Puri, Chicken Haleem, and fresh Naan.',
     cta: 'See Buffet Spread',
-    href: '#buffet',
+    href: '/buffet',
     image: '/images/weekend-buffet.jpg',
   },
 ];
@@ -116,13 +117,13 @@ export function ExperienceShowcase() {
             <p className="mt-5 text-[16px] leading-relaxed text-[#D7E0DA]/90 font-light">
               {current.description}
             </p>
-            <a
-              href={current.href}
+            <Link
+              to={current.href}
               className="group inline-flex items-center gap-2.5 mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-[#E7C073] border-b border-[#D4A24C]/60 pb-1.5 hover:border-[#E7C073]"
             >
               <span>{current.cta}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
           </motion.div>
         </AnimatePresence>
       </div>

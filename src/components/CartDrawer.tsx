@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MessageCircle, Minus, Phone, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { BrandLogoMark } from './BrandCrest';
@@ -109,13 +110,13 @@ export function CartDrawer({
                     Select any of our 63 dishes from the menu to send your pickup order via
                     WhatsApp.
                   </p>
-                  <a
-                    href="#menu"
+                  <Link
+                    to="/menu"
                     onClick={onClose}
                     className="btn-saffron mt-6 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-[0.14em]"
                   >
                     Browse Full Menu
-                  </a>
+                  </Link>
                 </div>
               ) : (
                 <div className="space-y-4">

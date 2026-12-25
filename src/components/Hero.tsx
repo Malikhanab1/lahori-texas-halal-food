@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, MapPin, Pause, Play } from 'lucide-react';
 import { SaffronRule } from './BrandCrest';
@@ -172,19 +173,19 @@ export function Hero() {
             transition={{ duration: 0.75, delay: 1.02 }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <a
-              href="#menu"
+            <Link
+              to="/menu"
               className="btn-saffron group inline-flex items-center gap-3 px-7 py-4 rounded-full text-[12px] font-semibold uppercase tracking-[0.16em]"
             >
               <span>Explore Full Menu</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#buffet"
+            </Link>
+            <Link
+              to="/buffet"
               className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-[#F2ECE1]/30 hover:border-[#D4A24C] text-[#F2ECE1] hover:text-[#E7C073] backdrop-blur-sm bg-[#07130E]/45 text-[12px] font-medium uppercase tracking-[0.16em] transition-all"
             >
               Weekend Buffet · $16.99
-            </a>
+            </Link>
           </motion.div>
         </div>
       </motion.div>
