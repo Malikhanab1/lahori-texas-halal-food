@@ -1,5 +1,5 @@
 import { Clock, ExternalLink, Facebook, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { BrandCrest, SpiceRule } from './BrandCrest';
+import { BrandCrest, BadshahiMark, SpiceRule } from './BrandCrest';
 import { HOURS, RESTAURANT, getColumbusOpenStatus } from '../data/restaurant';
 
 export function VisitAndFooter() {
@@ -98,8 +98,8 @@ export function VisitAndFooter() {
               <div className="rounded-3xl overflow-hidden border border-[#0F3B2A]/15 bg-[#FFFDF9] shadow-[0_14px_38px_rgba(15,59,42,0.08)] flex flex-col flex-1 isolate">
                 <div className="relative h-[320px] lg:flex-1 lg:min-h-[340px] bg-[#F2E8D5] overflow-hidden">
                   <div className="absolute inset-0 z-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
-                    <MapPin className="w-8 h-8 text-[#B8292F] mb-2" />
-                    <p className="font-display text-2xl font-bold text-[#0F3B2A]">
+                    <BadshahiMark className="w-14 h-14 mb-3" />
+                    <p className="font-display text-2xl font-bold text-[#165A2B]">
                       Lahori Texas Halal Food
                     </p>
                     <p className="text-sm text-[#5C5347] mt-1">{RESTAURANT.addressFull}</p>
@@ -135,7 +135,7 @@ export function VisitAndFooter() {
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF4E8]/12">
             <div className="md:col-span-5 space-y-4">
-              <BrandCrest tone="dark" />
+              <BrandCrest tone="dark" size="lg" />
               <p className="text-sm text-[#DCE8E1]/85 leading-relaxed max-w-sm">
                 Authentic Lahori Pakistani halal cuisine in Columbus, Ohio. Breakfast, Lunch,
                 Dinner, Weekend Desi Ghee Buffet, and Catering.

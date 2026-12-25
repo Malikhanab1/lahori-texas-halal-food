@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Calendar, Check, Clock, MessageCircle, Package } from 'lucide-react';
-import { SpiceRule } from './BrandCrest';
+import { BadshahiMark, SpiceRule } from './BrandCrest';
 import {
   IFTAAR_BOX,
   RESTAURANT,
@@ -53,13 +53,16 @@ export function BuffetSection() {
           <div className="lg:col-span-6 p-7 md:p-10 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8292F]">
-                    Pakistani Food Cooked in Desi Ghee
-                  </p>
-                  <h3 className="mt-1 font-display text-3xl md:text-4xl font-bold text-[#0F3B2A]">
-                    {WEEKEND_BUFFET.title}
-                  </h3>
+                <div className="flex items-center gap-3">
+                  <BadshahiMark className="w-12 h-12 shrink-0 hidden sm:block" />
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DC3D38]">
+                      Pakistani Food Cooked in Desi Ghee
+                    </p>
+                    <h3 className="mt-0.5 font-display text-3xl md:text-4xl font-bold text-[#165A2B]">
+                      {WEEKEND_BUFFET.title}
+                    </h3>
+                  </div>
                 </div>
                 <div className="px-4 py-2.5 rounded-2xl bg-[#E8A028] text-[#0F3B2A] text-center shrink-0">
                   <span className="block font-display text-3xl font-extrabold leading-none">

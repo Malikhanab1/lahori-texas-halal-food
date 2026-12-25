@@ -12,21 +12,27 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Bright, Warm, Bold Lahori Editorial Story */}
           <div className="lg:col-span-6 relative z-10">
+            {/* Official Logo Eyebrow Lockup */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="flex flex-wrap items-center gap-3 mb-4"
             >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F3B2A] text-[#FAF4E8] text-[11.5px] font-semibold tracking-wide">
+              <img
+                src="/images/lahori-emblem.png"
+                alt="Lahori Texas Halal Food"
+                className="w-12 h-12 rounded-full object-cover ring-2 ring-[#F6B948] shadow-md shrink-0"
+              />
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#165A2B] text-[#FAF4E8] text-[11.5px] font-semibold tracking-wide">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    status.isOpen ? 'bg-[#6EE7B7]' : 'bg-[#F4B94A]'
+                    status.isOpen ? 'bg-[#6EE7B7]' : 'bg-[#F6B948]'
                   }`}
                 />
                 {status.statusText} · {status.detailText}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B8292F]">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#DC3D38]">
                 Columbus, Ohio
               </span>
             </motion.div>
