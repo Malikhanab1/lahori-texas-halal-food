@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lahori-texas-halal-food.vercel.app/sitemap.xml

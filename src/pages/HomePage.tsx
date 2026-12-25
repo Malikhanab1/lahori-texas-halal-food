@@ -21,7 +21,7 @@ const PORTALS = [
     description:
       'Browse every Karahi, Lahori Khabay, Charcoal BBQ skewer, Dum Biryani, Chaat, Naan, Fast Food item, and Desi dessert.',
     cta: 'Open Full Menu',
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
   {
     to: '/buffet',
@@ -30,7 +30,7 @@ const PORTALS = [
     description:
       'Weekend Desi Ghee Buffet, Mon–Sun Employees Food Menu ($11.99), and One Box Iftaar Deal ($12.99 / $9.99 bulk).',
     cta: 'View Buffet & Deals',
-    image: '/images/weekend-buffet.jpg',
+    image: '/images/weekend-buffet.webp',
   },
   {
     to: '/catering',
@@ -39,7 +39,7 @@ const PORTALS = [
     description:
       'Bring the authentic Lahori taste to your gatherings across Columbus, Ohio with hot trays and direct WhatsApp quotes.',
     cta: 'Plan Your Event',
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
 ];
 

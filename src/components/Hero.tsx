@@ -47,7 +47,7 @@ export function Hero() {
       {/* Parallax Full-Bleed Atmospheric Banquet Photo */}
       <motion.div style={{ y: bgY }} className="absolute inset-0">
         <img
-          src="/images/hero-banquet.jpg"
+          src="/images/hero-banquet.webp"
           alt="Lahori Texas Halal Food spread with Mutton Karahi, Beef Nihari, Seekh Kababs, Biryani, and Garlic Naan"
           className="hero-ken-burns w-full h-full object-cover object-center"
         />

@@ -18,7 +18,7 @@ export function BuffetPage() {
           </>
         }
         subtitle="Pakistani food cooked in desi ghee for $16.99 per person — plus our weekday $11.99 Employees Food Menu and One Box Iftaar Deal."
-        image="/images/weekend-buffet.jpg"
+        image="/images/weekend-buffet.webp"
       />
 
       <BuffetSection />

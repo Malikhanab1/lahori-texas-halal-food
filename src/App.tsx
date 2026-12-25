@@ -1,18 +1,25 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CartDrawer } from './components/CartDrawer';
-import type { CartMap } from './components/FullMenu';
 import { HomePage } from './pages/HomePage';
-import { MenuPage } from './pages/MenuPage';
-import { BuffetPage } from './pages/BuffetPage';
-import { CateringPage } from './pages/CateringPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import type { MenuItem } from './data/menu';
+import type { CartMap, MenuItem } from './data/menu';
+
+// Lazy-loaded route chunks for fast initial paint
+const MenuPage = lazy(() => import('./pages/MenuPage').then((m) => ({ default: m.MenuPage })));
+const BuffetPage = lazy(() =>
+  import('./pages/BuffetPage').then((m) => ({ default: m.BuffetPage }))
+);
+const CateringPage = lazy(() =>
+  import('./pages/CateringPage').then((m) => ({ default: m.CateringPage }))
+);
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
 
 const CART_STORAGE_KEY = 'lahori_texas_order_bag_v1';
 
@@ -26,6 +33,14 @@ function PageTransition({ children }: { children: React.ReactNode }) {
     >
       {children}
     </motion.div>
+  );
+}
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#07130E]">
+      <div className="w-8 h-8 rounded-full border-2 border-[#D4A24C]/30 border-t-[#D4A24C] animate-spin" />
+    </div>
   );
 }
 
@@ -117,71 +132,73 @@ function AppShell() {
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <PageTransition>
-                  <HomePage onAddToCart={handleAddToCart} />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/menu"
-              element={
-                <PageTransition>
-                  <MenuPage
-                    cart={cart}
-                    cartCount={cartCount}
-                    cartTotal={cartTotal}
-                    onAddToCart={handleAddToCart}
-                    onUpdateQty={handleUpdateQty}
-                    onOpenCart={() => setCartOpen(true)}
-                  />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/buffet"
-              element={
-                <PageTransition>
-                  <BuffetPage />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/catering"
-              element={
-                <PageTransition>
-                  <CateringPage />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/about"
-              element={
-                <PageTransition>
-                  <AboutPage />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <PageTransition>
-                  <ContactPage />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <PageTransition>
-                  <HomePage onAddToCart={handleAddToCart} />
-                </PageTransition>
-              }
-            />
-          </Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes location={location} key={location.pathname}>
+              <Route
+                path="/"
+                element={
+                  <PageTransition>
+                    <HomePage onAddToCart={handleAddToCart} />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/menu"
+                element={
+                  <PageTransition>
+                    <MenuPage
+                      cart={cart}
+                      cartCount={cartCount}
+                      cartTotal={cartTotal}
+                      onAddToCart={handleAddToCart}
+                      onUpdateQty={handleUpdateQty}
+                      onOpenCart={() => setCartOpen(true)}
+                    />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/buffet"
+                element={
+                  <PageTransition>
+                    <BuffetPage />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/catering"
+                element={
+                  <PageTransition>
+                    <CateringPage />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <PageTransition>
+                    <AboutPage />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <PageTransition>
+                    <ContactPage />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <PageTransition>
+                    <HomePage onAddToCart={handleAddToCart} />
+                  </PageTransition>
+                }
+              />
+            </Routes>
+          </Suspense>
         </AnimatePresence>
       </main>
 

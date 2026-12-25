@@ -36,12 +36,12 @@ function CountUp({ target, suffix = '' }: { target: number; suffix?: string }) {
 }
 
 const GALLERY = [
-  { src: '/images/hero-banquet.jpg', caption: 'Full Lahori Banquet' },
-  { src: '/images/beef-nihari.jpg', caption: 'Beef Nihari' },
-  { src: '/images/bbq-platter.jpg', caption: 'Charcoal BBQ Skewers' },
-  { src: '/images/appetizers-chaat.jpg', caption: 'Gol Guppy & Chaat' },
-  { src: '/images/chai-desserts.jpg', caption: 'Lahori Chai & Sweets' },
-  { src: '/images/weekend-buffet.jpg', caption: 'Weekend Desi Ghee Buffet' },
+  { src: '/images/hero-banquet.webp', caption: 'Full Lahori Banquet' },
+  { src: '/images/beef-nihari.webp', caption: 'Beef Nihari' },
+  { src: '/images/bbq-platter.webp', caption: 'Charcoal BBQ Skewers' },
+  { src: '/images/appetizers-chaat.webp', caption: 'Gol Guppy & Chaat' },
+  { src: '/images/chai-desserts.webp', caption: 'Lahori Chai & Sweets' },
+  { src: '/images/weekend-buffet.webp', caption: 'Weekend Desi Ghee Buffet' },
 ];
 
 export function AboutPage() {
@@ -56,7 +56,7 @@ export function AboutPage() {
           </>
         }
         subtitle="We are very proud of our extensive delicious menu for Breakfast, Lunch & Dinner. Where every meal is a masterpiece — creating memories and traditional spice innovation."
-        image="/images/bbq-platter.jpg"
+        image="/images/bbq-platter.webp"
         actions={
           <Link
             to="/menu"

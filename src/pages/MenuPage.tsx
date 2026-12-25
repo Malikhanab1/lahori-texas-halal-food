@@ -10,7 +10,7 @@ import {
   type MenuItem,
 } from '../data/menu';
 import { RESTAURANT } from '../data/restaurant';
-import type { CartMap } from '../components/FullMenu';
+import type { CartMap } from '../data/menu';
 
 interface MenuPageProps {
   cart: CartMap;
@@ -26,12 +26,12 @@ const VISUAL_CATEGORY_CARDS: {
   image: string;
   count: string;
 }[] = [
-  { id: 'karahi', image: '/images/karahi.jpg', count: '3 items' },
-  { id: 'lahori-khabay', image: '/images/beef-nihari.jpg', count: '3 items' },
-  { id: 'bbq', image: '/images/bbq-platter.jpg', count: '6 items' },
-  { id: 'appetizer', image: '/images/appetizers-chaat.jpg', count: '7 items' },
-  { id: 'fast-food-menu', image: '/images/over-rice-crispy.jpg', count: '8 items' },
-  { id: 'drinks-and-desserts', image: '/images/chai-desserts.jpg', count: '12 items' },
+  { id: 'karahi', image: '/images/karahi.webp', count: '3 items' },
+  { id: 'lahori-khabay', image: '/images/beef-nihari.webp', count: '3 items' },
+  { id: 'bbq', image: '/images/bbq-platter.webp', count: '6 items' },
+  { id: 'appetizer', image: '/images/appetizers-chaat.webp', count: '7 items' },
+  { id: 'fast-food-menu', image: '/images/over-rice-crispy.webp', count: '8 items' },
+  { id: 'drinks-and-desserts', image: '/images/chai-desserts.webp', count: '12 items' },
 ];
 
 export function MenuPage({
@@ -91,7 +91,7 @@ export function MenuPage({
           </>
         }
         subtitle="All 63 original dishes across 11 categories kept verbatim from lahoridesihalalfood.com — tap + Add on any dish to send a pickup order on WhatsApp."
-        image="/images/karahi.jpg"
+        image="/images/karahi.webp"
         actions={
           <>
             <button

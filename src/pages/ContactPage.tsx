@@ -52,7 +52,7 @@ export function ContactPage() {
           </>
         }
         subtitle="Visit us on Sullivant Ave, call our counter, join our WhatsApp Community, or send a quick message."
-        image="/images/chai-desserts.jpg"
+        image="/images/chai-desserts.webp"
       />
 
       <section className="py-20 bg-[#07130E] surface-grain">

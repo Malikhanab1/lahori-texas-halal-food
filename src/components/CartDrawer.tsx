@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MessageCircle, Minus, Phone, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { BrandLogoMark } from './BrandCrest';
 import { RESTAURANT } from '../data/restaurant';
-import type { CartMap } from './FullMenu';
+import type { CartMap } from '../data/menu';
 
 interface CartDrawerProps {
   isOpen: boolean;

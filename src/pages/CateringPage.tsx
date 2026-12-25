@@ -32,7 +32,7 @@ export function CateringPage() {
           </>
         }
         subtitle="Wedding Ceremonies, Nikah Gatherings, Birthday Parties, Corporate Parties & Aftari across Columbus, Ohio — we’re just one call away."
-        image="/images/hero-banquet.jpg"
+        image="/images/hero-banquet.webp"
       />
 
       {/* 3-Step Process Strip */}

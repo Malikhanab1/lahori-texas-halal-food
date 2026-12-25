@@ -13,7 +13,7 @@ const CHAPTERS = [
       'From Chicken, Beef, and Goat (Mutton) Karahi seared by the pound to overnight Beef Nihari, Beef Paye, and Goat Paye — every pot carries the bold warmth of traditional Lahore.',
     cta: 'Explore the Menu',
     href: '/menu',
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
   {
     id: 'bbq',
@@ -24,7 +24,7 @@ const CHAPTERS = [
       'Flame-roasted Malai Boti [6Pcs], Chicken Boti [6Pcs], Beef Kabab [2Pcs], Chicken Kabab [2Pcs], and tandoori leg & chest quarters served piping hot off glowing coals.',
     cta: 'Order BBQ & Grill',
     href: '/menu',
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'buffet',
@@ -35,7 +35,7 @@ const CHAPTERS = [
       'Pakistani food cooked in desi ghee for $16.99 per person from 11 AM to 3 PM — Lahori Payye, Lahori Channa, Beef Nihari, Halwa Puri, Chicken Haleem, and fresh Naan.',
     cta: 'See Buffet Spread',
     href: '/buffet',
-    image: '/images/weekend-buffet.jpg',
+    image: '/images/weekend-buffet.webp',
   },
 ];
 

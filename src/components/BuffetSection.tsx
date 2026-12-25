@@ -53,7 +53,7 @@ export function BuffetSection() {
           <div className="relative lg:col-span-6 min-h-[300px] lg:min-h-[460px] overflow-hidden">
             <motion.img
               style={{ scale: imgScale }}
-              src="/images/weekend-buffet.jpg"
+              src="/images/weekend-buffet.webp"
               alt="Weekend Buffet — Halwa Puri, Lahori Payye, Lahori Channa, Beef Nihari, Chicken Haleem, and Naan"
               loading="lazy"
               className="w-full h-full object-cover object-center"

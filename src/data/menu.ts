@@ -30,19 +30,26 @@ export interface MenuItem {
   image?: string;
 }
 
+export interface CartMap {
+  [id: string]: {
+    item: MenuItem;
+    quantity: number;
+  };
+}
+
 export const MENU_CATEGORIES: MenuCategory[] = [
-  { id: 'all', label: 'All Menu', shortLabel: 'All (63)', image: '/images/hero-banquet.jpg' },
-  { id: 'appetizer', label: 'Appetizer', shortLabel: 'Appetizer', image: '/images/appetizers-chaat.jpg' },
-  { id: 'bbq', label: 'BBQ', shortLabel: 'BBQ', image: '/images/bbq-platter.jpg' },
-  { id: 'cultural-dishes', label: 'Cultural Dishes', shortLabel: 'Cultural Dishes', image: '/images/beef-nihari.jpg' },
-  { id: 'desi-dishes', label: 'Desi Dishes', shortLabel: 'Desi Dishes', image: '/images/weekend-buffet.jpg' },
-  { id: 'karahi', label: 'Karahi', shortLabel: 'Karahi', image: '/images/karahi.jpg' },
-  { id: 'lahori-khabay', label: 'Lahori Khabay', shortLabel: 'Lahori Khabay', image: '/images/beef-nihari.jpg' },
-  { id: 'naan-menu', label: 'Naan Menu', shortLabel: 'Naan Menu', image: '/images/weekend-buffet.jpg' },
-  { id: 'roti-and-paratha', label: 'Roti and Paratha', shortLabel: 'Roti and Paratha', image: '/images/weekend-buffet.jpg' },
-  { id: 'rice-and-biryani', label: 'Rice & Biryani', shortLabel: 'Rice & Biryani', image: '/images/hero-banquet.jpg' },
-  { id: 'fast-food-menu', label: 'Fast Food Menu', shortLabel: 'Fast Food Menu', image: '/images/over-rice-crispy.jpg' },
-  { id: 'drinks-and-desserts', label: 'Drinks and Desserts', shortLabel: 'Drinks and Desserts', image: '/images/chai-desserts.jpg' },
+  { id: 'all', label: 'All Menu', shortLabel: 'All (63)', image: '/images/hero-banquet.webp' },
+  { id: 'appetizer', label: 'Appetizer', shortLabel: 'Appetizer', image: '/images/appetizers-chaat.webp' },
+  { id: 'bbq', label: 'BBQ', shortLabel: 'BBQ', image: '/images/bbq-platter.webp' },
+  { id: 'cultural-dishes', label: 'Cultural Dishes', shortLabel: 'Cultural Dishes', image: '/images/beef-nihari.webp' },
+  { id: 'desi-dishes', label: 'Desi Dishes', shortLabel: 'Desi Dishes', image: '/images/weekend-buffet.webp' },
+  { id: 'karahi', label: 'Karahi', shortLabel: 'Karahi', image: '/images/karahi.webp' },
+  { id: 'lahori-khabay', label: 'Lahori Khabay', shortLabel: 'Lahori Khabay', image: '/images/beef-nihari.webp' },
+  { id: 'naan-menu', label: 'Naan Menu', shortLabel: 'Naan Menu', image: '/images/weekend-buffet.webp' },
+  { id: 'roti-and-paratha', label: 'Roti and Paratha', shortLabel: 'Roti and Paratha', image: '/images/weekend-buffet.webp' },
+  { id: 'rice-and-biryani', label: 'Rice & Biryani', shortLabel: 'Rice & Biryani', image: '/images/hero-banquet.webp' },
+  { id: 'fast-food-menu', label: 'Fast Food Menu', shortLabel: 'Fast Food Menu', image: '/images/over-rice-crispy.webp' },
+  { id: 'drinks-and-desserts', label: 'Drinks and Desserts', shortLabel: 'Drinks and Desserts', image: '/images/chai-desserts.webp' },
 ];
 
 export const SIGNATURE_DISHES: {
@@ -54,33 +61,33 @@ export const SIGNATURE_DISHES: {
   {
     menuId: 'beef-nihari',
     eyebrow: 'Lahori Khabay',
-    image: '/images/beef-nihari.jpg',
+    image: '/images/beef-nihari.webp',
     featured: true,
   },
   {
     menuId: 'goat-mutton-karahi',
     eyebrow: 'Karahi',
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
   {
     menuId: 'malai-boti',
     eyebrow: 'BBQ',
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     menuId: 'gol-guppy-plate',
     eyebrow: 'Appetizer',
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
   {
     menuId: 'chicken-over-rice',
     eyebrow: 'Fast Food Menu',
-    image: '/images/over-rice-crispy.jpg',
+    image: '/images/over-rice-crispy.webp',
   },
   {
     menuId: 'special-lahori-chai',
     eyebrow: 'Drinks and Desserts',
-    image: '/images/chai-desserts.jpg',
+    image: '/images/chai-desserts.webp',
   },
 ];
 
@@ -93,7 +100,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['appetizer'],
     primaryCategory: 'appetizer',
     price: 7.99,
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
   {
     id: 'gol-guppy-plate',
@@ -101,7 +108,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['appetizer'],
     primaryCategory: 'appetizer',
     price: 8.99,
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
   {
     id: 'papri-chaat',
@@ -109,7 +116,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['appetizer'],
     primaryCategory: 'appetizer',
     price: 8.99,
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
   {
     id: 'samosa-chaat',
@@ -117,7 +124,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['appetizer'],
     primaryCategory: 'appetizer',
     price: 7.99,
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
   {
     id: 'shami-kabab',
@@ -139,7 +146,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['appetizer'],
     primaryCategory: 'appetizer',
     price: 4.99,
-    image: '/images/appetizers-chaat.jpg',
+    image: '/images/appetizers-chaat.webp',
   },
 
   // BBQ (6)
@@ -149,7 +156,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 7.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'chicken-boti',
@@ -157,7 +164,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 10.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'chicken-kabab',
@@ -165,7 +172,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 6.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'chicken-tandoori-chest',
@@ -173,7 +180,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 9.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'chicken-tandoori-leg',
@@ -181,7 +188,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 9.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
   {
     id: 'malai-boti',
@@ -189,7 +196,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['bbq'],
     primaryCategory: 'bbq',
     price: 11.99,
-    image: '/images/bbq-platter.jpg',
+    image: '/images/bbq-platter.webp',
   },
 
   // Cultural Dishes (10)
@@ -213,7 +220,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['cultural-dishes'],
     primaryCategory: 'cultural-dishes',
     price: 14.99,
-    image: '/images/palak-chicken.jpg',
+    image: '/images/palak-chicken.webp',
   },
   {
     id: 'chicken-tikka-masala',
@@ -243,7 +250,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['cultural-dishes'],
     primaryCategory: 'cultural-dishes',
     price: 13.99,
-    image: '/images/lahori-chanay.jpg',
+    image: '/images/lahori-chanay.webp',
   },
   {
     id: 'lahori-murgh-channay',
@@ -288,7 +295,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['desi-dishes'],
     primaryCategory: 'desi-dishes',
     price: 15.99,
-    image: '/images/chicken-qorma.jpg',
+    image: '/images/chicken-qorma.webp',
   },
   {
     id: 'mutton-qorma',
@@ -296,7 +303,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['desi-dishes'],
     primaryCategory: 'desi-dishes',
     price: 17.99,
-    image: '/images/beef-qorma.jpg',
+    image: '/images/beef-qorma.webp',
   },
 
   // Karahi (3)
@@ -306,7 +313,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['karahi'],
     primaryCategory: 'karahi',
     price: 17.99,
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
   {
     id: 'chicken-karahi',
@@ -314,7 +321,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['karahi'],
     primaryCategory: 'karahi',
     price: 15.99,
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
   {
     id: 'goat-mutton-karahi',
@@ -322,7 +329,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['karahi'],
     primaryCategory: 'karahi',
     price: 19.99,
-    image: '/images/karahi.jpg',
+    image: '/images/karahi.webp',
   },
 
   // Lahori Khabay (3)
@@ -333,7 +340,7 @@ export const MENU_ITEMS: MenuItem[] = [
     primaryCategory: 'lahori-khabay',
     price: 21.99,
     description: 'Beef Stew made with special spices.',
-    image: '/images/beef-nihari.jpg',
+    image: '/images/beef-nihari.webp',
   },
   {
     id: 'beef-paye',
@@ -341,7 +348,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['lahori-khabay'],
     primaryCategory: 'lahori-khabay',
     price: 16.99,
-    image: '/images/lahori-paye.jpg',
+    image: '/images/lahori-paye.webp',
   },
   {
     id: 'goat-paye',
@@ -349,7 +356,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['lahori-khabay'],
     primaryCategory: 'lahori-khabay',
     price: 19.99,
-    image: '/images/lahori-paye.jpg',
+    image: '/images/lahori-paye.webp',
   },
 
   // Naan Menu (7)
@@ -427,7 +434,7 @@ export const MENU_ITEMS: MenuItem[] = [
     primaryCategory: 'rice-and-biryani',
     price: 14.99,
     description: 'Chicken prepared with Special Spices then steamed in Rice.',
-    image: '/images/chicken-biryani.jpg',
+    image: '/images/chicken-biryani.webp',
   },
   {
     id: 'chicken-over-rice',
@@ -435,7 +442,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['rice-and-biryani', 'fast-food-menu'],
     primaryCategory: 'rice-and-biryani',
     price: 9.99,
-    image: '/images/over-rice-crispy.jpg',
+    image: '/images/over-rice-crispy.webp',
   },
   {
     id: 'goat-mutton-biryani',
@@ -443,7 +450,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['rice-and-biryani'],
     primaryCategory: 'rice-and-biryani',
     price: 17.99,
-    image: '/images/hero-banquet.jpg',
+    image: '/images/hero-banquet.webp',
   },
   {
     id: 'lamb-over-rice',
@@ -451,7 +458,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['rice-and-biryani', 'fast-food-menu'],
     primaryCategory: 'rice-and-biryani',
     price: 9.99,
-    image: '/images/over-rice-crispy.jpg',
+    image: '/images/over-rice-crispy.webp',
   },
   {
     id: 'plain-rice',
@@ -475,7 +482,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['fast-food-menu'],
     primaryCategory: 'fast-food-menu',
     price: 8.99,
-    image: '/images/over-rice-crispy.jpg',
+    image: '/images/over-rice-crispy.webp',
   },
   {
     id: 'chicken-sandwich',
@@ -483,7 +490,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['fast-food-menu'],
     primaryCategory: 'fast-food-menu',
     price: 9.49,
-    image: '/images/over-rice-crispy.jpg',
+    image: '/images/over-rice-crispy.webp',
   },
   {
     id: 'fries-and-drink-addon',
@@ -507,7 +514,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['drinks-and-desserts'],
     primaryCategory: 'drinks-and-desserts',
     price: 4.99,
-    image: '/images/chai-desserts.jpg',
+    image: '/images/chai-desserts.webp',
   },
   {
     id: 'kheer',
@@ -529,7 +536,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['drinks-and-desserts'],
     primaryCategory: 'drinks-and-desserts',
     price: 4.99,
-    image: '/images/chai-desserts.jpg',
+    image: '/images/chai-desserts.webp',
   },
   {
     id: 'lassi-salty',
@@ -558,7 +565,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['drinks-and-desserts'],
     primaryCategory: 'drinks-and-desserts',
     price: 5.99,
-    image: '/images/chai-desserts.jpg',
+    image: '/images/chai-desserts.webp',
   },
   {
     id: 'special-lahori-chai',
@@ -566,7 +573,7 @@ export const MENU_ITEMS: MenuItem[] = [
     categories: ['drinks-and-desserts', 'desi-dishes'],
     primaryCategory: 'drinks-and-desserts',
     price: 4.99,
-    image: '/images/chai-desserts.jpg',
+    image: '/images/chai-desserts.webp',
   },
   {
     id: 'sprite',

@@ -174,7 +174,7 @@ export function CateringSection() {
                     <select
                       value={eventType}
                       onChange={(e) => setEventType(e.target.value)}
-                      className="w-full h-[46px] pl-4 pr-9 rounded-xl bg-[#07130E] border border-white/15 text-sm text-[#F2ECE1] leading-none focus:outline-none focus:border-[#D4A24C] appearance-none [appearance:none] [-webkit-appearance:none] cursor-pointer"
+                      className="select-clean w-full h-[46px] pl-4 pr-9 rounded-xl bg-[#07130E] border border-white/15 text-sm text-[#F2ECE1] leading-none focus:outline-none focus:border-[#D4A24C] cursor-pointer"
                     >
                       {CATERING_OCCASIONS.map((o) => (
                         <option key={o.name} value={o.name}>

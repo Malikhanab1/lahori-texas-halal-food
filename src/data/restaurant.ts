@@ -133,7 +133,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Chicken Qorma',
     description:
       'Marinated chicken is simmered in a creamy and delicious curry made with onions, nuts and yogurt',
-    image: '/images/chicken-qorma.jpg',
+    image: '/images/chicken-qorma.webp',
   },
   {
     day: 'Tuesday',
@@ -141,7 +141,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Chicken Biryani',
     description:
       'prepared using basmati rice, chicken thighs, hung curd onion, tomato, milk',
-    image: '/images/chicken-biryani.jpg',
+    image: '/images/chicken-biryani.webp',
   },
   {
     day: 'Wednesday',
@@ -149,7 +149,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Qorma',
     description:
       'beef, yogurt, a blend of ground spices like coriander, cumin, turmeric, red chili powder, garam masala, ginger, garlic, onions, cashews or almonds',
-    image: '/images/beef-qorma.jpg',
+    image: '/images/beef-qorma.webp',
   },
   {
     day: 'Thursday',
@@ -157,7 +157,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Palak Chicken',
     description:
       'Pakistani curried dish where chicken is cooked with onions tomatoes, spices, herbs and plenty of spinach.',
-    image: '/images/palak-chicken.jpg',
+    image: '/images/palak-chicken.webp',
   },
   {
     day: 'Friday',
@@ -165,7 +165,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Lahori Chanay',
     description:
       'Flavourful chickpea curry popular for breakfast/brunch. Lahori Chanay deliciously spiced.',
-    image: '/images/lahori-chanay.jpg',
+    image: '/images/lahori-chanay.webp',
   },
   {
     day: 'Saturday',
@@ -173,7 +173,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Lahori Nihari',
     description:
       'Nalli Nihari is made with beef bones (typically humerus or femur), which contain yellow bone marrow. This gives Nihari a rich, buttery flavor.',
-    image: '/images/beef-nihari.jpg',
+    image: '/images/beef-nihari.webp',
   },
   {
     day: 'Sunday',
@@ -181,7 +181,7 @@ export const WEEKLY_LUNCH_SPECIALS: DailySpecial[] = [
     dish: 'Lahori Paye',
     description:
       'The mild, soupy consistency is flavored with basic South Asian spices and aromatics.',
-    image: '/images/lahori-paye.jpg',
+    image: '/images/lahori-paye.webp',
   },
 ];
 
@@ -205,7 +205,7 @@ export const IFTAAR_BOX = {
   singlePrice: 12.99,
   bulkPrice: 9.99,
   subtitle: 'Lahori Texas Halal Food',
-  image: '/images/iftaar-box.jpg',
+  image: '/images/iftaar-box.webp',
   items: [
     'Samosa',
     'Pakora',
